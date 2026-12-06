@@ -1,0 +1,83 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\sffamily]
+
+\draw[black!18, rounded corners=4pt, line width=0.6pt] (0, 5.25) rectangle (15.80, 10.90);
+\node[font=\sffamily\bfseries\small, anchor=west] at (0.30, 10.48)
+  {(a) Pigeonhole Prime Band-Ladder ($B = 2n(n-1) + 1$ dyadic prime bands)};
+
+\draw[black!55, line width=0.8pt, -{Stealth[length=5pt]}] (0.35, 9.78) -- (15.40, 9.78);
+\node[font=\sffamily\scriptsize, text=black!70, anchor=west] at (0.35, 10.04)
+  {Decreasing prime scale $L_r = \lfloor q^{1-\alpha-\kappa}/(10M)^r \rfloor$ (each step drops by factor $\ge 9M$)};
+
+\draw[failred, line width=0.9pt, fill=failredfill!65, postaction={pattern=north east lines, pattern color=failred!40}, rounded corners=2pt]
+  (0.35, 8.85) rectangle (4.25, 9.45);
+\node[font=\sffamily\scriptsize\bfseries, text=black] at (2.30, 9.15) {Band $r = 0$: $(L_0/2, L_0]$};
+\node[font=\sffamily\scriptsize, text=black!65, anchor=west] at (4.45, 9.15) {may be spoiled by some rival angle};
+
+\draw[failred, line width=0.95pt, fill=failredfill!65, postaction={pattern=north east lines, pattern color=failred!40}, rounded corners=2pt]
+  (1.85, 7.90) rectangle (6.15, 8.50);
+\node[font=\sffamily\scriptsize\bfseries, text=black] at (4.00, 8.20) {Band $r_1$: spoiled by $\beta \in \mathcal{N}_t$};
+\node[font=\sffamily\scriptsize, text=failred, anchor=west] at (6.35, 8.20)
+  {$\implies \exists\, 2 \le h < M$ with $\|h\beta\|_{\T} < M/L_{r_1}$ (Fej\'er contrapositive)};
+
+\draw[-{Stealth[length=5pt]}, line width=1.1pt, accentblue] (4.00, 7.84) -- (4.00, 7.20);
+\node[font=\sffamily\scriptsize, text=accentblue, anchor=west, align=left] at (4.22, 7.50)
+  {In every lower band $r_2 > r_1$: primes $p > M > h$ have $\gcd(p, h) = 1$,\\
+   forcing $\|p\beta\|_{\T} \ge \frac{8}{9h} > \frac{1}{2M}$ (0 bad primes in band $r_2$)};
+
+\draw[newgreen, line width=1.2pt, fill=newgreenfill, rounded corners=2pt]
+  (4.80, 6.45) rectangle (9.45, 7.05);
+\node[font=\sffamily\scriptsize\bfseries, text=black] at (7.125, 6.75) {Clean band $r^*$: $\mathcal{P}(L_{r^*}; q)$};
+\node[font=\sffamily\scriptsize\bfseries, text=newgreen, anchor=west] at (9.65, 6.75)
+  {Guaranteed by pigeonhole ($|\mathcal{N}_t| < B$)};
+
+\draw[opengrey, line width=0.8pt, fill=opengreyfill!75, rounded corners=2pt]
+  (8.10, 5.50) rectangle (14.40, 6.08);
+\node[font=\sffamily\scriptsize, text=black!85] at (11.25, 5.79) {Lowest band $r = B - 1$: $(L_{B-1}/2, L_{B-1}]$};
+
+\draw[black!18, rounded corners=4pt, line width=0.6pt] (0, 0.0) rectangle (15.80, 4.95);
+\node[font=\sffamily\bfseries\small, anchor=west] at (0.30, 4.54)
+  {(b) Proof-by-Contradiction Angle Separation on $\T = \R/\Z$ at a Good Prime $p \in \mathcal{P}(L_{r^*}; q)$};
+
+\begin{scope}[shift={(4.42, 2.22)}]
+  \def\R{1.28}
+  \draw[black!65, line width=1.0pt] (0,0) circle (\R);
+
+  \fill[failredfill!65] (0,0) -- ({\R*cos(-25)}, {\R*sin(-25)}) arc[start angle=-25, end angle=25, radius=\R] -- cycle;
+  \draw[failred, line width=1.6pt] ({\R*cos(-25)}, {\R*sin(-25)}) arc[start angle=-25, end angle=25, radius=\R];
+
+  \fill[black] (\R, 0) circle (2.2pt);
+  \node[font=\sffamily\scriptsize\bfseries, anchor=west] at (\R + 0.08, -0.02) {$0 \in \T$};
+
+  \fill[newgreen] ({\R*cos(13)}, {\R*sin(13)}) circle (3.2pt);
+  \draw[newgreen, line width=0.95pt, -{Stealth[length=4pt]}] (1.80, 1.00) -- ({\R*cos(13)+0.07}, {\R*sin(13)+0.05});
+  \node[font=\sffamily\scriptsize\bfseries, text=newgreen, anchor=south, align=center] at (2.06, 1.02)
+    {Target spike:\\$p d / q \le q^{-\kappa}$};
+
+  \draw[failred, line width=0.85pt, -{Stealth[length=4pt]}] (1.76, -1.02) -- ({\R*cos(-14)+0.05}, {\R*sin(-14)-0.04});
+  \node[font=\sffamily\scriptsize, text=failred, anchor=north, align=center] at (2.06, -1.02)
+    {Forbidden Fej\'er arc\\$\|x\|_{\T} \le \frac{1}{2M}$};
+
+  \foreach \ang in {65, 118, 175, 222, 268, 310} {
+    \fill[accentblue] ({\R*cos(\ang)}, {\R*sin(\ang)}) circle (2.5pt);
+  }
+  \draw[accentblue, line width=0.85pt, -{Stealth[length=4pt]}] (-1.68, 0.12) -- ({\R*cos(175)-0.09}, {\R*sin(175)});
+  \node[font=\sffamily\scriptsize, text=accentblue, anchor=east, align=center] at (-1.68, 0.12)
+    {Non-spiking $p\theta$:\\$\|p\theta\|_{\T} > \frac{1}{2M}$\\$(|\sin(\pi p\theta)| > \frac{1}{M})$};
+\end{scope}
+
+\node[draw=accentblue!65, fill=accentbluefill!40, rounded corners=3pt, text width=7.05cm, inner sep=6.5pt,
+      anchor=west, align=left, font=\sffamily\footnotesize] at (8.10, 2.02) {%
+  \textbf{Residue domination at $m = p m_0$ (if $\mathcal{N}_t = R$):}\\[4pt]
+  \textcolor{newgreen}{\textbf{Spiking term of $s$:}}\;
+  $|T_{s, j_0}(p m_0)| \ge q^\kappa / (2^{n-1}\pi)$.\\[4pt]
+  \textcolor{accentblue}{\textbf{Other $2n - 1$ terms:}}\;
+  $|T_{s, j}|,\, |T_{t, b}| \le M^{2n-2} / 2^{n-1}$.\\[4pt]
+  Since $q^\kappa > (2n-1)\pi M^{2n-2}$, equality $\Phi_s(p m_0) = \Phi_t(p m_0)$ forces some rival angle of $t$ to be tiny: $|\beta_{a,b,\varepsilon}| < M/L_{B-1}$.%
+};
+
+\end{tikzpicture}
+\caption{\textbf{Proof-by-contradiction schematic for the Pigeonhole Prime Band-Ladder (Theorem~\ref{thm:band-ladder}).} \textbf{(a)}~Each non-tiny rival angle $\beta \in \mathcal{N}_t$ (where $\mathcal{N}_t$ denotes the set of non-tiny rival triples of $t$) can spoil at most one dyadic prime band $r_1$, because any lower band $r_2 > r_1$ uses primes $p > M > h$ coprime to the resonant denominator $h$, forcing $\|p\beta\|_{\T} \ge \frac{8}{9h} > \frac{1}{2M}$. With $B = 2n(n-1) + 1 > |\mathcal{N}_t|$ bands, pigeonhole guarantees a clean band $r^*$. \textbf{(b)}~Assuming for contradiction that $\mathcal{N}_t = R$, at a good prime $p \in \mathcal{P}(L_{r^*}; q)$ every non-spiking angle stays outside the forbidden Fej\'er arc $\|x\|_{\T} \le \frac{1}{2M}$ (exaggerated for visibility), whereas the target angle $p d/q \le q^{-\kappa}$ creates a dominant residue spike, contradicting $\Phi_s(p m_0) = \Phi_t(p m_0)$ and forcing a matching tiny angle in $t$.}
+\label{fig:band-ladder}
+\end{figure}

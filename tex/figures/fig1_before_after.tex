@@ -1,0 +1,136 @@
+\begin{figure}[p]
+\centering
+\begin{tikzpicture}[
+  font=\sffamily,
+  priorbox/.style={draw=priorgreen, line width=0.9pt, fill=priorgreenfill, rounded corners=2.5pt, align=center, inner sep=4.5pt},
+  newbox/.style={draw=newgreen, line width=1.15pt, fill=newgreenfill, rounded corners=2.5pt, align=center, inner sep=4.5pt},
+  openbox/.style={draw=opengrey, line width=0.9pt, dashed, fill=opengreyfill, rounded corners=2.5pt, align=center, inner sep=4.5pt},
+  tileprior/.style={draw=priorgreen, line width=0.85pt, fill=priorgreenfill, rounded corners=2pt, minimum width=0.92cm, minimum height=0.58cm, inner sep=1pt, font=\sffamily\bfseries\small},
+  tilenew/.style={draw=newgreen, line width=1.1pt, fill=newgreenfill, rounded corners=2pt, minimum width=0.92cm, minimum height=0.58cm, inner sep=1pt, font=\sffamily\bfseries\small},
+  tileopen/.style={draw=opengrey, line width=0.85pt, dashed, fill=opengreyfill, rounded corners=2pt, minimum width=0.92cm, minimum height=0.58cm, inner sep=1pt, font=\sffamily\bfseries\small},
+  tilefail/.style={draw=failred, line width=1.0pt, fill=failredfill,
+    postaction={pattern=north east lines, pattern color=failred!42},
+    rounded corners=2pt, minimum width=0.92cm, minimum height=0.58cm, inner sep=1pt, font=\sffamily\bfseries\small}
+]
+
+\node[draw=black!25, rounded corners=3pt, fill=black!2, inner sep=6pt] (legend) at (8.05, 16.55) {%
+  \begin{tikzpicture}[baseline=-0.5ex]
+    \draw[priorgreen, line width=0.9pt, fill=priorgreenfill, rounded corners=1.5pt] (0, -0.15) rectangle (0.45, 0.19);
+    \node[anchor=west, font=\sffamily\footnotesize] at (0.55, 0.02) {Proved (prior)};
+    \draw[newgreen, line width=1.1pt, fill=newgreenfill, rounded corners=1.5pt] (3.15, -0.15) rectangle (3.60, 0.19);
+    \node[anchor=west, font=\sffamily\footnotesize\bfseries] at (3.70, 0.02) {Proved (this paper)};
+    \draw[opengrey, line width=0.9pt, dashed, fill=opengreyfill, rounded corners=1.5pt] (7.10, -0.15) rectangle (7.55, 0.19);
+    \node[anchor=west, font=\sffamily\footnotesize] at (7.65, 0.02) {Open (?)};
+    \draw[failred, line width=1.0pt, fill=failredfill, postaction={pattern=north east lines, pattern color=failred!42}, rounded corners=1.5pt] (9.55, -0.15) rectangle (10.00, 0.19);
+    \node[anchor=west, font=\sffamily\footnotesize] at (10.10, 0.02) {Isospectral twins exist};
+  \end{tikzpicture}%
+};
+
+\draw[black!22, rounded corners=4pt, line width=0.7pt] (0, 10.05) rectangle (16.10, 15.75);
+\node[anchor=west, font=\sffamily\bfseries\footnotesize] at (0.30, 15.32)
+  {(a) Generic Spectral Uniqueness Across Odd Dimensions $2n - 1$ (Lauret--Linowitz Conjecture~8.6)};
+
+\node[font=\sffamily\footnotesize\bfseries, text=black!75] at (2.75, 14.64) {$\dim = 1$ ($n = 1$)};
+\node[font=\sffamily\footnotesize\bfseries, text=black!75] at (5.75, 14.64) {$\dim = 3$ ($n = 2$)};
+\node[font=\sffamily\footnotesize\bfseries, text=black!75] at (11.75, 14.64) {All higher odd dimensions: $\dim = 5, 7, 9, 11, \dots$ ($n \ge 3$)};
+
+\node[anchor=east, font=\sffamily\bfseries\footnotesize, text=black!80] at (1.50, 13.56) {BEFORE};
+\node[priorbox, text width=1.95cm, minimum height=1.38cm, font=\sffamily\footnotesize] at (2.75, 13.56)
+  {\textbf{100\% unique}\\Circles ($S^1/\Z_q$)};
+\node[priorbox, text width=3.05cm, minimum height=1.38cm, font=\sffamily\footnotesize] at (5.75, 13.56)
+  {\textbf{100\% unique}\\Ikeda--Yamamoto '79\\Yamamoto '80};
+\node[openbox, text width=7.80cm, minimum height=1.38cm, font=\sffamily\footnotesize] at (11.75, 13.56)
+  {\textbf{? \ Open:}\quad Is $\lim_{x \to \infty} \mathcal{U}_n(x) = 1$?\\[3pt]
+   Isospectral pairs exist for all $n \ge 3$ (Ikeda '80);\\numerical evidence for $3 \le n \le 7$~\cite{LL24}};
+
+\draw[-{Stealth[length=6pt,width=5pt]}, line width=1.25pt, newgreen] (11.75, 12.74) -- (11.75, 12.14);
+\node[anchor=west, font=\sffamily\footnotesize\bfseries, text=newgreen] at (11.95, 12.44) {Theorem~\ref{thm:main-density}};
+
+\node[anchor=east, font=\sffamily\bfseries\footnotesize, text=newgreen] at (1.50, 11.30) {AFTER};
+\node[priorbox, text width=1.95cm, minimum height=1.38cm, font=\sffamily\footnotesize] at (2.75, 11.30)
+  {\textbf{100\% unique}\\Circles ($S^1/\Z_q$)};
+\node[priorbox, text width=3.05cm, minimum height=1.38cm, font=\sffamily\footnotesize] at (5.75, 11.30)
+  {\textbf{100\% unique}\\Ikeda--Yamamoto '79\\Yamamoto '80};
+\node[newbox, text width=7.80cm, minimum height=1.38cm, font=\sffamily\footnotesize] at (11.75, 11.30)
+  {\textbf{Proved for every $n \ge 3$:}\quad $\lim_{x \to \infty} \mathcal{U}_n(x) = 1$\\[3pt]
+   Dimension-independent exponent:\\$1 - \mathcal{U}_n(x) \le C_{n,\delta}\, x^{-1/6+\delta}$ \;(in particular, $O_n(x^{-1/7})$)};
+
+\draw[black!22, rounded corners=4pt, line width=0.7pt] (0, 0.40) rectangle (16.10, 9.60);
+\node[anchor=west, font=\sffamily\bfseries\footnotesize] at (0.30, 9.18)
+  {(b) All-Dimension Spectral Rigidity Across All 18 Orders with $\phi(q) \le 8$ (Problem~8.7)};
+
+\node[font=\sffamily\footnotesize\bfseries, text=black!75] at (2.85, 8.54) {$\phi(q)=1$};
+\node[font=\sffamily\footnotesize\bfseries, text=black!75] at (5.20, 8.54) {$\phi(q)=2$};
+\node[font=\sffamily\footnotesize\bfseries, text=black!75] at (7.95, 8.54) {$\phi(q)=4$};
+\node[font=\sffamily\footnotesize\bfseries, text=black!75] at (10.80, 8.54) {$\phi(q)=6$};
+\node[font=\sffamily\footnotesize\bfseries, text=black!75] at (14.00, 8.54) {$\phi(q)=8$};
+
+\node[anchor=east, font=\sffamily\bfseries\footnotesize, text=black!80] at (1.55, 6.84) {BEFORE};
+\draw[black!15, rounded corners=3pt, fill=black!1.5] (1.68, 5.24) rectangle (15.80, 8.20);
+
+\node[tileprior] at (2.35, 7.60) {1};
+\node[tileprior] at (3.35, 7.60) {2};
+\node[font=\sffamily\scriptsize, text=priorgreen, align=center] at (2.85, 6.20) {Single class\\($\#\lens = 1$)};
+
+\node[tileprior] at (4.70, 7.60) {3};
+\node[tileprior] at (5.70, 7.60) {4};
+\node[tileprior] at (5.20, 6.88) {6};
+\node[font=\sffamily\scriptsize, text=priorgreen, align=center] at (5.20, 5.80) {Single class\\($\#\lens = 1$)};
+
+\node[tileprior] at (7.45, 7.60) {5};
+\node[tileprior] at (8.45, 7.60) {8};
+\node[tileprior] at (7.45, 6.88) {10};
+\node[tileprior] at (8.45, 6.88) {12};
+\node[font=\sffamily\scriptsize, text=priorgreen, align=center] at (7.95, 5.80) {Rigid $\forall n$\\\'Alzaga--Lauret~\cite{AL26}};
+
+\node[tileprior] at (10.30, 7.60) {7};
+\node[tileprior] at (11.30, 7.60) {9};
+\node[tileprior] at (10.30, 6.88) {14};
+\node[tileprior] at (11.30, 6.88) {18};
+\node[font=\sffamily\scriptsize, text=priorgreen, align=center] at (10.80, 5.80) {Rigid $\forall n$\\\'Alzaga--Lauret~\cite{AL26}};
+
+\node[tileopen] at (12.95, 7.60) {15\textsuperscript{?}};
+\node[tileopen] at (14.00, 7.60) {24\textsuperscript{?}};
+\node[tileopen] at (15.05, 7.60) {30\textsuperscript{?}};
+\node[tilefail] at (13.48, 6.88) {16};
+\node[tilefail] at (14.53, 6.88) {20};
+\node[font=\sffamily\scriptsize, text=opengrey, align=center] at (14.00, 5.80) {15, 24, 30 open (15: $n\le 14$)\\16, 20: $n=5$ pairs~\cite{LL24}};
+
+\draw[-{Stealth[length=6pt,width=5pt]}, line width=1.25pt, newgreen] (14.00, 5.12) -- (14.00, 4.44);
+\node[anchor=east, font=\sffamily\footnotesize\bfseries, text=newgreen] at (13.80, 4.78) {Theorem~\ref{thm:small-totient} (breaks $\phi(q) \le 6$ barrier)};
+
+\node[anchor=east, font=\sffamily\bfseries\footnotesize, text=newgreen] at (1.55, 2.58) {AFTER};
+\draw[newgreen!30, rounded corners=3pt, fill=black!1.5] (1.68, 0.90) rectangle (15.80, 4.30);
+
+\node[tileprior] at (2.35, 3.62) {1};
+\node[tileprior] at (3.35, 3.62) {2};
+\node[font=\sffamily\scriptsize, text=priorgreen, align=center] at (2.85, 2.15) {Single class\\($\#\lens = 1$)};
+
+\node[tileprior] at (4.70, 3.62) {3};
+\node[tileprior] at (5.70, 3.62) {4};
+\node[tileprior] at (5.20, 2.90) {6};
+\node[font=\sffamily\scriptsize, text=priorgreen, align=center] at (5.20, 1.65) {Single class\\($\#\lens = 1$)};
+
+\node[tileprior] at (7.45, 3.62) {5};
+\node[tileprior] at (8.45, 3.62) {8};
+\node[tileprior] at (7.45, 2.90) {10};
+\node[tileprior] at (8.45, 2.90) {12};
+\node[font=\sffamily\scriptsize, text=priorgreen, align=center] at (7.95, 1.65) {Rigid $\forall n$\\(prior,~\cite{AL26})};
+
+\node[tileprior] at (10.30, 3.62) {7};
+\node[tileprior] at (11.30, 3.62) {9};
+\node[tileprior] at (10.30, 2.90) {14};
+\node[tileprior] at (11.30, 2.90) {18};
+\node[font=\sffamily\scriptsize, text=priorgreen, align=center] at (10.80, 1.65) {Rigid $\forall n$\\(prior,~\cite{AL26})};
+
+\node[tilenew] at (12.95, 3.62) {15};
+\node[tilenew] at (14.00, 3.62) {24};
+\node[tilenew] at (15.05, 3.62) {30};
+\node[tilefail] at (13.48, 2.90) {16};
+\node[tilefail] at (14.53, 2.90) {20};
+\node[font=\sffamily\scriptsize, text=newgreen, align=center] at (14.00, 1.65) {\textbf{15, 24, 30 proved rigid $\forall n$}\\{\color{failred}16, 20 sharp ($3$-line proof)}};
+
+\end{tikzpicture}
+\caption{\textbf{Overview of prior knowledge and new results.} \textbf{(a)}~Generic spectral uniqueness of $(2n-1)$-dimensional lens spaces across all odd dimensions (Lauret--Linowitz Conjecture~8.6), where $\mathcal{U}_n(x)$ denotes the fraction of spectrally unique $(2n-1)$-dimensional lens spaces of quotient order at most $x$: previously settled only in dimensions $1$ and $3$, now proved for every odd dimension $2n - 1 \ge 5$ with the dimension-independent power-saving exponent $1 - \mathcal{U}_n(x) \le C_{n,\delta} x^{-1/6+\delta}$ (Theorem~\ref{thm:main-density}). \textbf{(b)}~All-dimension spectral rigidity across all $18$ orders with $\phi(q) \le 8$ (Problem~8.7; $\#\lens = 1$ denotes a single isometry class): extending the $\phi(q) \le 6$ classification of \'Alzaga and Lauret~\cite{AL26}, we prove all-dimension rigidity for all three rigid $\phi(q) = 8$ orders $q \in \{15, 24, 30\}$ and give a three-line algebraic verification of the known $n = 5$ isospectral pairs at $q \in \{16, 20\}$, completing the sharp classification for $\phi(q) \le 8$ (Theorem~\ref{thm:small-totient}).}
+\label{fig:before-after}
+\end{figure}

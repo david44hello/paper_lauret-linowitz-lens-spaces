@@ -1,0 +1,107 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=1in]{geometry}
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{needspace}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc,patterns,backgrounds,decorations.pathreplacing}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{placeins}
+\usepackage{hyperref}
+
+\definecolor{linkblue}{RGB}{0,70,170}
+\definecolor{priorgreen}{RGB}{42,126,68}
+\definecolor{priorgreenfill}{RGB}{234,248,232}
+\definecolor{newgreen}{RGB}{10,82,36}
+\definecolor{newgreenfill}{RGB}{118,194,136}
+\definecolor{opengrey}{RGB}{95,98,104}
+\definecolor{opengreyfill}{RGB}{218,218,222}
+\definecolor{failred}{RGB}{165,24,38}
+\definecolor{failredfill}{RGB}{242,178,178}
+\definecolor{accentblue}{RGB}{24,84,158}
+\definecolor{accentbluefill}{RGB}{212,228,247}
+\definecolor{accentamber}{RGB}{176,98,12}
+\definecolor{accentamberfill}{RGB}{252,236,204}
+\definecolor{accentpurple}{RGB}{102,42,146}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=black,
+  urlcolor=linkblue,
+  pdftitle={The Lauret-Linowitz (2024) Spectral Uniqueness Conjecture for Lens Spaces Is True},
+  pdfauthor={Dave Goel}
+}
+
+\numberwithin{equation}{section}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\lens}{\mathfrak{L}}
+\newcommand{\unique}{\mathfrak{L}^{\bullet}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\dist}{\operatorname{dist}}
+
+\title{\Large\bfseries The Lauret--Linowitz (2024) Spectral Uniqueness Conjecture\\ for Lens Spaces Is True}
+\author{Dave Goel}
+\date{\small First version: December 6, 2026. This version (1.01): December 6, 2026.}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Since Mark Kac asked ``Can one hear the shape of a drum?'' and Scott Wolpert proved that a generic hyperbolic surface or flat torus is uniquely determined up to isometry by its Laplace spectrum, a central open problem in positive constant curvature has been whether the same generic rigidity holds for lens spaces. Although non-isometric isospectral lens spaces exist in every odd dimension five and higher, Lauret and Linowitz (2024) conjectured that in every odd dimension, asymptotically $100\%$ of all lens spaces are spectrally unique, and posed the companion problem of identifying pairs $(n, q)$---and in particular quotient orders $q$ across all dimensions---that admit no isospectral pairs.
+
+We prove the Lauret--Linowitz conjecture in full across every odd dimension, with a dimension-independent power-saving exponent: for each odd dimension $2n - 1 \ge 5$ (dimensions $1$ and $3$ being already known to be rigid) and every $\delta > 0$, the fraction of non-unique isometry classes of lens spaces of quotient order at most $x$ is $O_{n,\delta}(x^{-1/6+\delta})$ (in particular, $O_n(x^{-1/7})$). We also break the $\phi(q) \le 6$ rigidity barrier of \'Alzaga and Lauret (2026) to complete the sharp all-dimension classification across all eighteen orders with Euler totient at most $8$: proving all-dimension spectral uniqueness for $q \in \{15, 24, 30\}$ and giving a three-line algebraic verification of the known $9$-dimensional isospectral pairs at $q \in \{16, 20\}$. All proofs are elementary, self-contained, and computer-free.
+\end{abstract}
+
+\input{figures/fig1_before_after}
+
+\input{sections/sec1_intro}
+\input{sections/sec2_generating}
+\input{sections/sec3_small_totient}
+\input{sections/sec4_band_ladder}
+\input{sections/sec5_reconstruction}
+\input{sections/sec6_density}
+\input{sections/sec7_discussion_refs}
+
+\end{document}

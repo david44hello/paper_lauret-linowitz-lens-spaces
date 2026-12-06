@@ -1,0 +1,84 @@
+\section{Introduction}\label{sec:intro}
+
+Beginning with Hermann Weyl's 1911 asymptotic eigenvalue law (extended to compact Riemannian manifolds by Minakshisundaram and Pleijel), the high-frequency Laplace--Beltrami spectrum was known to determine both dimension and volume. Half a century later, John Milnor~\cite{Milnor64} constructed two non-isometric $16$-dimensional flat tori with identical Laplace spectra, and Mark Kac~\cite{Kac66} crystallized inverse spectral geometry with the celebrated question, ``Can one hear the shape of a drum?'' Subsequent decades produced striking non-isometric isospectral manifolds across every constant-curvature geometry---hyperbolic surfaces via Vign\'eras~\cite{Vigneras80} and Sunada's group-theoretic construction~\cite{Sunada85}, and positively curved lens spaces via Akira Ikeda~\cite{Ikeda80_isosp-lens}---as well as Euclidean planar domains via Gordon, Webb, and Wolpert~\cite{GWW92} (see the surveys~\cite{Gordon00,LMR21,NRR23}).
+
+Yet even when isospectral twins exist, they can be extraordinarily rare. For two of the three constant-curvature geometries---flat tori and compact hyperbolic surfaces---Scott Wolpert~\cite{Wolpert77,Wolpert78,Wolpert79} proved a landmark counterweight to non-uniqueness: \emph{generically}, outside a countable union of proper real-analytic subvarieties of moduli space (a dense, full-measure $G_\delta$ subset), the Laplace spectrum uniquely determines the manifold up to isometry. In positive constant curvature, however, the fundamental building blocks are \emph{lens spaces} $L(q; s) = S^{2n-1}/\Gamma_{q; s}$, quotients of the round unit sphere $S^{2n-1}$ by free cyclic rotation groups $\Gamma_{q; s} \subset \SO(2n)$ of order $q$. Unlike flat tori or hyperbolic surfaces, lens spaces form a discrete arithmetic family with no continuous moduli space. In dimension $1$, circles are trivially determined by circumference; in dimension $3$, Ikeda and Yamamoto~\cite{IY79} proved spectral uniqueness for prime-power and twice-prime-power orders, Yamamoto~\cite{Yamamoto80} completed all orders $q$, and Ikeda~\cite{Ikeda80_3dim} extended rigidity to all $3$-dimensional spherical space forms. In stark contrast, Ikeda~\cite{Ikeda80_isosp-lens} proved that non-isometric isospectral lens spaces exist in every odd dimension $2n - 1 \ge 5$, Lauret, Miatello, and Rossetti~\cite{LMR16,LMR21} constructed rich congruence-lattice families of isospectral lens spaces, and Colantonio and Lauret~\cite{CL26} recently showed that even the isomorphism class of the fundamental group of a general spherical space form is not audible.
+
+In their 2024 survey comparing the spectral geometry of hyperbolic and spherical manifolds~\cite{LL24}, Emilio A.\ Lauret and Benjamin Linowitz formulated the spherical counterpart of Wolpert's theorems. Ordering $(2n-1)$-dimensional lens spaces by the order $q$ of their cyclic quotient group, they asked whether asymptotically $100\%$ of all lens spaces are uniquely determined by their Laplace spectrum (\cite[\S 8.3, Conjecture~8.6]{LL24}), backed by numerical evidence for $3 \le n \le 7$. Alongside this conjecture, they posed \cite[\S 8.3, Problem~8.7]{LL24}---asking for conditions on $(n, q)$ ensuring that no non-isometric isospectral lens spaces exist---and verified computationally up to $n \le 14$ that no twins occur for $q \le 10$ or $q \in \{12, 14, 15, 18\}$ (\cite[Table~2]{LL24}). Following~\cite{LL24}, \'Alzaga and Lauret~\cite[Proposition~3.1]{AL26} proved all-dimension spectral uniqueness for all $13$ orders satisfying $\phi(q) \le 6$ (namely $q \le 10$ and $q \in \{12, 14, 18\}$), thereby establishing that $\vol(S^{2n-1})/11$ is the largest volume of a pair of isospectral non-isometric $(2n-1)$-dimensional spherical space forms whenever $n \in \{3, 7, 8\}$ or $n \ge 11$ with $n \equiv 1, 2, 3 \pmod 5$ (\cite[Theorem~1.5]{AL26}; see also~\cite[\S 5]{AL26} for refinements to~\cite[\S 4.2]{LL24}).
+
+This paper resolves Lauret and Linowitz's Conjecture~8.6 in full across every odd dimension with a dimension-independent power-saving exponent, and breaks the $\phi(q) \le 6$ barrier of~\cite{AL26} to complete the sharp all-dimension classification across all $18$ orders with $\phi(q) \le 8$. Figure~\ref{fig:before-after} summarizes what changes compared to prior literature, and Table~\ref{tab:before-after} records the exact before-and-after benchmarks.
+
+\subsection{Setup and main theorems}
+
+For integers $n \ge 1$ and $q \ge 1$, set $\Omega(n, q) := ((\Z/q\Z)^\times)^n$. Each tuple $s = (s_1, \dots, s_n) \in \Omega(n, q)$ defines the $(2n-1)$-dimensional round \emph{lens space}
+\[
+L(q; s) := S^{2n-1} / \Gamma_{q; s},
+\qquad
+\Gamma_{q; s} := \bigl\langle \diag\bigl(R(2\pi s_1/q), \dots, R(2\pi s_n/q)\bigr) \bigr\rangle \subset \SO(2n),
+\]
+where $R(\theta) = \bigl(\begin{smallmatrix}\cos\theta & \sin\theta \\ -\sin\theta & \cos\theta\end{smallmatrix}\bigr)$ and $\Gamma_{q; s}$ acts freely on $S^{2n-1}$ with $|\Gamma_{q; s}| = q$. (For $n \ge 2$, the order $q$ coincides with $|\pi_1(L(q; s))|$; for $n = 1$, $L(q; s) = S^1/(\Z/q\Z)$ is the circle of circumference $2\pi/q$.) By the classical isometry classification of lens spaces (see~\cite[\S 2.3, Proposition~2.3]{LL24}), $L(q; s)$ and $L(q; t)$ are isometric---written $s \sim t$---if and only if there exist a permutation $\sigma \in S_n$, signs $\epsilon_1, \dots, \epsilon_n \in \{\pm 1\}$, and a unit $c \in (\Z/q\Z)^\times$ such that
+\begin{equation}\label{eq:isometry}
+t_{\sigma(j)} \equiv \epsilon_j c s_j \pmod q \qquad \text{for all } j = 1, \dots, n.
+\end{equation}
+Denote by $H_{n, q} := (S_n \ltimes \{\pm 1\}^n) \times (\Z/q\Z)^\times$ the group acting on $\Omega(n, q)$ via \eqref{eq:isometry}, and let $\lens(n, q) := \Omega(n, q)/\!\sim$ be the set of isometry classes of $(2n-1)$-dimensional lens spaces of quotient order $q$. Let
+\[
+\unique(n, q) := \bigl\{L \in \lens(n, q) : \Spec(L') \neq \Spec(L) \text{ for all } L' \in \lens(n, q) \setminus \{L\}\bigr\}
+\]
+be the subset of \emph{spectrally unique} lens spaces within $\lens(n, q)$ with respect to the Laplace--Beltrami spectrum on smooth functions. (Since dimension, volume $\vol(L(q; s)) = \vol(S^{2n-1})/q$, and cyclicity of the fundamental group are spectral invariants of spherical space forms by Ikeda's theorem~\cite[Proposition~4.3]{LL24}, any spherical space form isospectral to $L \in \lens(n, q)$ is itself a lens space in $\lens(n, q)$.) Following~\cite[\S 8.3, eq.~(55)]{LL24}, define the cumulative spectral-uniqueness density
+\begin{equation}\label{eq:Unx}
+\mathcal{U}_n(x) := \frac{\sum_{q \le x} \#\unique(n, q)}{\sum_{q \le x} \#\lens(n, q)}.
+\end{equation}
+
+\begin{table}[t]
+\centering
+\caption{Comparison of prior results and the theorems proved in this paper.}
+\label{tab:before-after}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.8cm}>{\raggedright\arraybackslash}p{5.5cm}>{\raggedright\arraybackslash}p{5.8cm}@{}}
+\toprule
+\textbf{Problem} & \textbf{Best prior result} & \textbf{This paper} \\
+\midrule
+Generic uniqueness $\mathcal{U}_n(x) \to 1$ (\cite[Conj.~8.6]{LL24})
+& Proved only for $n = 1, 2$ (dims $1, 3$, \cite{IY79,Yamamoto80}); completely open for all $n \ge 3$ (numerical data for $3 \le n \le 7$ in \cite[Table~3]{LL24}).
+& \textbf{Proved for every $n \ge 3$} with dimension-independent power-saving exponent: $1 - \mathcal{U}_n(x) \le C_{n,\delta} x^{-1/6+\delta}$ (Thm.~\ref{thm:main-density}). \\[6pt]
+All-dimension rigidity for $\phi(q) \le 8$ (\cite[Prob.~8.7]{LL24})
+& Proved for all $13$ orders with $\phi(q) \le 6$ by \'Alzaga--Lauret~\cite[Prop.~3.1]{AL26}; $n = 5$ pairs at $q = 16, 20$ in~\cite[Table~1]{LL24}; $q = 15$ checked only for $n \le 14$; $q = 24, 30$ open.
+& \textbf{Complete sharp $\phi(q) \le 8$ dichotomy:} proves all-dimension rigidity for $q \in \{15, 24, 30\}$ plus a $3$-line algebraic proof of sharpness at $q = 16, 20$ (Thm.~\ref{thm:small-totient}). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Our first main theorem settles Lauret and Linowitz's Conjecture~8.6 completely, with a power-saving exponent that does not decay as the dimension grows.
+
+\begin{theorem}[Generic spectral uniqueness with dimension-independent power-saving exponent]\label{thm:main-density}
+For every integer $n \ge 3$ and every $\delta > 0$, there exists a constant $C_{n, \delta} > 0$ such that for all real $x \ge 2$,
+\begin{equation}\label{eq:power-saving}
+1 - \mathcal{U}_n(x) \;\le\; C_{n, \delta}\, x^{-1/6 + \delta}.
+\end{equation}
+In particular, there exists a constant $C_n > 0$ such that $1 - \mathcal{U}_n(x) \le C_n\, x^{-1/7}$ for all $x \ge 2$, and therefore $\lim_{x \to \infty} \mathcal{U}_n(x) = 1$ for every integer $n \ge 3$ \textup{(}and hence for every $n \ge 1$, combining with $n = 1, 2$ from~\cite{IY79,Yamamoto80}\textup{)}.
+\end{theorem}
+
+Our second main theorem breaks the $\phi(q) \le 6$ barrier of \'Alzaga and Lauret~\cite[Proposition~3.1]{AL26} to complete the sharp all-dimension classification across all $18$ orders with $\phi(q) \le 8$.
+
+\begin{theorem}[Sharp all-dimension rigidity classification for $\phi(q) \le 8$]\label{thm:small-totient}
+Among all $18$ positive integers $q$ satisfying $\phi(q) \le 8$, one has $\unique(n, q) = \lens(n, q)$ for every integer $n \ge 1$ if and only if
+\[
+q \in \{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 15, 18, 24, 30\}.
+\]
+Specifically, extending the $\phi(q) \le 6$ classification of~\cite[Proposition~3.1]{AL26}, every lens space of quotient order $q \in \{15, 24, 30\}$ is spectrally unique in every odd dimension $2n - 1$ (settling the remaining unproved entry $q = 15$ of~\cite[Table~2]{LL24} together with $q = 24$ and $q = 30$). The remaining two orders $q \in \{16, 20\}$ with $\phi(q) = 8$ fail already at $n = 5$ (dimension $9$) via the explicit isospectral non-isometric pairs (tabulated in~\cite[Table~1]{LL24}, where $n = 5$ is the minimal such dimension by~\cite[Table~2]{LL24})
+\[
+L(16; 1, 1, 3, 3, 5) \cong_{\mathrm{spec}} L(16; 1, 1, 3, 3, 7),
+\qquad
+L(20; 1, 1, 3, 3, 7) \cong_{\mathrm{spec}} L(20; 1, 1, 3, 3, 9).
+\]
+\end{theorem}
+
+\input{figures/fig2_decay_plot}
+
+\subsection{Architecture of the proofs}
+
+All arguments in this paper are completely elementary, self-contained, and computer-free, resting directly on Ikeda and Yamamoto's rational spectral generating function $F_{L(q; s)}(z)$ (\S\ref{sec:generating}).
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+\item \textbf{Leading pole orders, valuations, and Galois conjugation (Theorem~\ref{thm:small-totient}, \S\ref{sec:small-totient}).} At $z = \xi_q = e^{2\pi i/q}$, strict positivity of the cosine differences $\cos\frac{2\pi}{q} - \cos\frac{2\pi r}{q}$ prevents cancellation, so the pole order recovers the maximal coordinate multiplicity $M(s)$ and its leading Laurent coefficient $C(s) \in \Q(\xi_q)^+$ is strictly positive. For $\phi(q) \le 6$ this pair $(M(s), C(s))$ gives a compact unified proof of~\cite[Proposition~3.1]{AL26}. For the new $\phi(q) = 8$ orders $q \in \{15, 30\}$ and $q = 24$, combining $(M(s), C(s))$ with pole orders at intermediate roots of unity ($\xi_5$, or $\xi_8$ and $\xi_{12}$), canonical $2$-adic and $3$-adic valuations, and a single reversed-order Galois conjugate separates every multiplicity type cleanly. At $q = 16, 20$, the supplementary-angle symmetry $a + d = b + c = q/2$ drives a three-line cubic polynomial factorization verifying exact isospectrality at $n = 5$.
+\item \textbf{Pigeonhole prime band-ladder and composite-modulus reconstruction (Theorem~\ref{thm:main-density}, \S\ref{sec:band-ladder}--\S\ref{sec:density}).} For off-diagonal tuples ($M(s) = 1$), the simple-pole residues at primitive roots $z = \xi_q^m$ equate trigonometric sums $\Phi_s(m) = \Phi_t(m)$ across all $m \in (\Z/q\Z)^\times$. Given a generic tuple $s \in \mathcal{G}_n(q)$, we lift each pairwise difference via a sign-equivariant Chinese Remainder Theorem unit $m_{ij}^\sigma$ (Lemma~\ref{lem:crt-lift}) and probe $\Phi_s(p m_{ij}^\sigma) = \Phi_t(p m_{ij}^\sigma)$ along primes $p$ in a ladder of $B = 2n(n-1)+1$ geometrically decaying dyadic bands. A Fej\'er non-resonance argument (Lemma~\ref{lem:fejer}) shows that each non-tiny rival angle can spoil at most one band, so pigeonhole produces a prime $p$ where the target summand of $s$ spikes while all non-spiking terms remain controlled (Theorem~\ref{thm:band-ladder}). This forces a bijection of signed coordinate ratios modulo $q$ with zero prime-factor loss, leaving only $t \sim s$ or the coordinatewise inverse $t \sim s^{-1}$ (Theorem~\ref{thm:reconstruction}). The sole remaining twin $s^{-1}$ is ruled out by Fourier--M\"obius isolation of a distinguished cofactor frequency (Theorem~\ref{thm:inverse-kill}). Finally, counting bad tuples over arbitrary composite $q$---centered on a $2$-adic mod-$16$ quadratic root bound (Lemma~\ref{lem:mod16-quadratic}) and divisor-factored congruence counts (Theorem~\ref{thm:bad-density})---yields the uniform $O_{n,\delta}(x^{-1/6+\delta})$ bound of Theorem~\ref{thm:main-density}.
+\end{itemize}

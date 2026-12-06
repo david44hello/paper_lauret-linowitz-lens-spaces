@@ -1,0 +1,87 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\sffamily]
+
+\begin{scope}[shift={(0,0)}]
+  \node[font=\sffamily\bfseries\small, anchor=south] at (0, 2.95)
+    {$q = 16$ ($G_{16} \cong C_4$): Mirror-Symmetric Cosines};
+  \node[font=\sffamily\scriptsize, text=failred, anchor=south] at (0, 2.52)
+    {$n = 5$ twins: $L(16;1,1,3,3,5) \cong_{\mathrm{spec}} L(16;1,1,3,3,7)$};
+
+  \def\R{1.85}
+  \draw[black!35, line width=0.6pt, -{Stealth[length=4pt]}] (-2.30, 0) -- (2.40, 0) node[right, font=\sffamily\scriptsize] {$\operatorname{Re} z$};
+  \draw[black!35, line width=0.6pt, -{Stealth[length=4pt]}] (0, -0.25) -- (0, 2.15) node[above, font=\sffamily\scriptsize] {$\operatorname{Im} z$};
+  \draw[black!75, line width=0.9pt] (\R, 0) arc[start angle=0, end angle=180, radius=\R];
+
+  \coordinate (P1) at ({\R*cos(22.5)},  {\R*sin(22.5)});
+  \coordinate (P3) at ({\R*cos(67.5)},  {\R*sin(67.5)});
+  \coordinate (P5) at ({\R*cos(112.5)}, {\R*sin(112.5)});
+  \coordinate (P7) at ({\R*cos(157.5)}, {\R*sin(157.5)});
+
+  \draw[failred, line width=1.0pt, dashed] (P1) -- (P7);
+  \draw[accentblue, line width=1.0pt, densely dotted] (P3) -- (P5);
+
+  \draw[failred!65, line width=0.7pt, dashed] (P1) -- ({\R*cos(22.5)}, 0);
+  \draw[failred!65, line width=0.7pt, dashed] (P7) -- ({\R*cos(157.5)}, 0);
+  \draw[accentblue!65, line width=0.7pt, densely dotted] (P3) -- ({\R*cos(67.5)}, 0);
+  \draw[accentblue!65, line width=0.7pt, densely dotted] (P5) -- ({\R*cos(112.5)}, 0);
+
+  \fill[failred] (P1) circle (2.8pt) node[right=2pt, font=\sffamily\scriptsize\bfseries, text=failred] {$\xi_{16}^1$ ($a$)};
+  \fill[failred] (P7) circle (2.8pt) node[left=2pt, font=\sffamily\scriptsize\bfseries, text=failred] {$\xi_{16}^7$ ($d$)};
+  \fill[accentblue] (P3) circle (2.8pt) node[above right=1pt, font=\sffamily\scriptsize\bfseries, text=accentblue] {$\xi_{16}^3$ ($c$)};
+  \fill[accentblue] (P5) circle (2.8pt) node[above left=1pt, font=\sffamily\scriptsize\bfseries, text=accentblue] {$\xi_{16}^5$ ($b$)};
+
+  \node[font=\sffamily\scriptsize, text=failred, below=2pt] at ({\R*cos(22.5)+0.15}, 0) {$+\!\cos\frac{\pi}{8}$};
+  \node[font=\sffamily\scriptsize, text=failred, below=2pt] at ({\R*cos(157.5)-0.15}, 0) {$-\!\cos\frac{\pi}{8}$};
+  \node[font=\sffamily\scriptsize, text=accentblue, below=2pt] at ({\R*cos(67.5)+0.05}, -0.34) {$+\!\cos\frac{3\pi}{8}$};
+  \node[font=\sffamily\scriptsize, text=accentblue, below=2pt] at ({\R*cos(112.5)-0.05}, -0.34) {$-\!\cos\frac{3\pi}{8}$};
+
+  \node[draw=failred!75, fill=failredfill!35, rounded corners=2.5pt, inner sep=4.5pt, font=\sffamily\scriptsize, align=center] at (0, -1.82)
+    {$a + d = b + c = q/2 \implies p_a + p_d = 2(z^2 + 1) = p_b + p_c$\\
+     (identical mirror geometry holds for $q = 20$: $\{1, 3, 7, 9\}$)};
+\end{scope}
+
+\begin{scope}[shift={(8.2,0)}]
+  \node[font=\sffamily\bfseries\small, anchor=south] at (0, 2.95)
+    {$q = 15$ ($G_{15} \cong C_4$): Asymmetric Cosines};
+  \node[font=\sffamily\scriptsize, text=newgreen, anchor=south] at (0, 2.52)
+    {Rigid in every odd dimension ($D_1 < D_2 < D_3$, $v_3(D_2) = \frac{1}{2}$)};
+
+  \def\R{1.85}
+  \draw[black!35, line width=0.6pt, -{Stealth[length=4pt]}] (-2.30, 0) -- (2.40, 0) node[right, font=\sffamily\scriptsize] {$\operatorname{Re} z$};
+  \draw[black!35, line width=0.6pt, -{Stealth[length=4pt]}] (0, -0.25) -- (0, 2.15) node[above, font=\sffamily\scriptsize] {$\operatorname{Im} z$};
+  \draw[black!75, line width=0.9pt] (\R, 0) arc[start angle=0, end angle=180, radius=\R];
+
+  \coordinate (Q1) at ({\R*cos(24)},  {\R*sin(24)});
+  \coordinate (Q2) at ({\R*cos(48)},  {\R*sin(48)});
+  \coordinate (Q4) at ({\R*cos(96)},  {\R*sin(96)});
+  \coordinate (Q7) at ({\R*cos(168)}, {\R*sin(168)});
+
+  \draw[newgreen!70, line width=0.75pt, dashed] (Q1) -- ({\R*cos(24)}, 0);
+  \draw[newgreen!70, line width=0.75pt, dashed] (Q2) -- ({\R*cos(48)}, 0);
+  \draw[newgreen!70, line width=0.75pt, dashed] (Q4) -- ({\R*cos(96)}, 0);
+  \draw[newgreen!70, line width=0.75pt, dashed] (Q7) -- ({\R*cos(168)}, 0);
+
+  \draw[newgreen, line width=1.1pt, |-|] ({\R*cos(48)}, -0.28) -- ({\R*cos(24)}, -0.28);
+  \node[font=\sffamily\scriptsize\bfseries, text=newgreen, anchor=west] at ({\R*cos(24) + 0.08}, -0.28) {$D_1$};
+
+  \draw[newgreen, line width=1.1pt, |-|] ({\R*cos(96)}, -0.66) -- ({\R*cos(24)}, -0.66);
+  \node[font=\sffamily\scriptsize\bfseries, text=newgreen, anchor=west] at ({\R*cos(24) + 0.08}, -0.66) {$D_2$};
+
+  \draw[newgreen, line width=1.1pt, |-|] ({\R*cos(168)}, -1.04) -- ({\R*cos(24)}, -1.04);
+  \node[font=\sffamily\scriptsize\bfseries, text=newgreen, anchor=west] at ({\R*cos(24) + 0.08}, -1.04) {$D_3$};
+
+  \fill[newgreen] (Q1) circle (2.8pt) node[right=2pt, font=\sffamily\scriptsize\bfseries, text=newgreen] {$\xi_{15}^1$};
+  \fill[newgreen] (Q2) circle (2.8pt) node[above right=1pt, font=\sffamily\scriptsize\bfseries, text=newgreen] {$\xi_{15}^2$};
+  \fill[newgreen] (Q4) circle (2.8pt) node[above left=1pt, font=\sffamily\scriptsize\bfseries, text=newgreen] {$\xi_{15}^4$};
+  \fill[newgreen] (Q7) circle (2.8pt) node[left=2pt, font=\sffamily\scriptsize\bfseries, text=newgreen] {$\xi_{15}^7$};
+
+  \node[draw=newgreen!75, fill=priorgreenfill!55, rounded corners=2.5pt, inner sep=4.5pt, font=\sffamily\scriptsize, align=center] at (0, -1.82)
+    {No mirror cosine pairing ($1+7 \neq 15/2$);\\
+     pole at $\xi_5$, $v_3(D_2) = \frac{1}{2}$, and $\sigma_7$ separate all orbits};
+\end{scope}
+
+\end{tikzpicture}
+\caption{\textbf{Unit-circle geometry behind the $\phi(q) = 8$ dichotomy (Theorem~\ref{thm:small-totient}).} \textbf{Left:} For $q = 16$ (and identically for $q = 20$), the four unsigned unit classes in $G_q \cong C_4$ form two supplementary pairs ($a + d = b + c = q/2$), so their real parts cancel in pairs ($\cos\frac{2\pi d}{q} = -\cos\frac{2\pi a}{q}$ and $\cos\frac{2\pi b}{q} = -\cos\frac{2\pi c}{q}$). This yields $p_a + p_d = 2(z^2 + 1) = p_b + p_c$ and drives the three-line cubic cancellation proving exact isospectrality at $n = 5$. \textbf{Right:} For $q = 15$ (also $G_{15} \cong C_4$), the four angles are asymmetric about $\pi/2$; the strictly ordered cosine gaps $0 < D_1 < D_2 < D_3$, exact valuation $v_3(D_2) = \frac{1}{2}$, pole order at $\xi_5$, and Galois conjugate $\sigma_7$ separate every multiplicity orbit in every odd dimension.}
+\label{fig:unit-circle-sharp}
+\end{figure}
