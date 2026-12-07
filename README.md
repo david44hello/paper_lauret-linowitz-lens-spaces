@@ -6,7 +6,8 @@ Author: Dave Goel
 
 - **Standalone focused paper (v2.01, 26 pages, 4 figures):** [paper/lauret_linowitz_lens_spaces_v2.01.pdf](paper/lauret_linowitz_lens_spaces_v2.01.pdf)
 - **Public LaTeX source (v2.01):** [tex/main.tex](tex/main.tex)
-- **Zenodo (v1.01):** https://doi.org/10.5281/zenodo.24886959 *(v2.01 DOI will be linked here once published)*
+- **Zenodo (all versions):** https://doi.org/10.5281/zenodo.24886958
+- **Zenodo (v2.01):** https://doi.org/10.5281/zenodo.24912656
 
 ## Lean 4 Formalization & Palomar Registration
 
