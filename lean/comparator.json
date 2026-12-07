@@ -1,0 +1,20 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "theorem_names": [
+    "LauretLinowitzRegistry.thm_1_1_power_saving",
+    "LauretLinowitzRegistry.thm_1_1_one_seventh",
+    "LauretLinowitzRegistry.thm_1_1_tendsto_one",
+    "LauretLinowitzRegistry.thm_1_1_dim1",
+    "LauretLinowitzRegistry.thm_1_2_classification",
+    "LauretLinowitzRegistry.thm_1_2_sharp_q16",
+    "LauretLinowitzRegistry.thm_1_2_sharp_q20"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

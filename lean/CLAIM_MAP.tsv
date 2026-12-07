@@ -1,0 +1,35 @@
+claim_id	paper_ref	tex_location	status	lean_declaration	notes
+C01	Theorem 1.1 (power-saving)	sec1_intro.tex:53-57	PROVED	LauretLinowitz.Paper.thm_1_1_power_saving	1 - U_n(x) <= C x^{-1/6 + delta} for n >= 3, delta > 0, x >= 2
+C02	Theorem 1.1 (1/7 exponent)	sec1_intro.tex:58	PROVED	LauretLinowitz.Paper.thm_1_1_one_seventh	1 - U_n(x) <= C x^{-1/7} for n >= 3, x >= 2
+C03	Theorem 1.1 (limit n >= 3)	sec1_intro.tex:58	PROVED	LauretLinowitz.Paper.thm_1_1_tendsto_one	lim_{x -> infty} U_n(x) = 1 for n >= 3
+C04	Theorem 1.1 (dim 1)	sec1_intro.tex:58	PROVED	LauretLinowitz.Paper.thm_1_1_dim1	U_1(x) = 1 for x >= 1
+C05	Theorem 1.1 (all n >= 1)	sec1_intro.tex:58	PROVED-GIVEN	LauretLinowitz.Paper.thm_1_1_all_dim_given_dim3	All n >= 1 limit given dim-3 uniqueness (IY79, Yamamoto80) as explicit Prop hypothesis
+C06	Theorem 1.2 (classification)	sec1_intro.tex:63-68	PROVED	LauretLinowitz.Paper.thm_1_2_classification	All-dimension spectral uniqueness iff q in {1,2,3,4,5,6,7,8,9,10,12,14,15,18,24,30} among phi(q) <= 8
+C07	Theorem 1.2 (sharp q = 16)	sec1_intro.tex:68-73	PROVED	LauretLinowitz.Paper.thm_1_2_sharp_q16	L(16; 1,1,3,3,5) isospectral and non-isometric to L(16; 1,1,3,3,7)
+C08	Theorem 1.2 (sharp q = 20)	sec1_intro.tex:68-73	PROVED	LauretLinowitz.Paper.thm_1_2_sharp_q20	L(20; 1,1,3,3,7) isospectral and non-isometric to L(20; 1,1,3,3,9)
+C09	Lemma 2.1(1) (pole order)	sec2_generating.tex:18,44-47	PROVED	LauretLinowitz.Paper.lem_2_1_pole_order	Pole order M(s) and strictly positive leading Laurent coefficient C(s) at z = xi_q
+C10	Lemma 2.1(1) (invariance)	sec2_generating.tex:18	PROVED	LauretLinowitz.Paper.lem_2_1_invariants	Spectral invariance of M(s), C(s), and OffDiagonal
+C11	Lemma 2.1(2) (residue)	sec2_generating.tex:19-28	PROVED	LauretLinowitz.Paper.lem_2_1_simple_pole_residue	Simple-pole residue at z = xi_q^m for off-diagonal s
+C12	Lemma 2.1(2) (Phi equality)	sec2_generating.tex:29	PROVED	LauretLinowitz.Paper.lem_2_1_phi_eq	Isospectral off-diagonal tuples satisfy Phi_s(m) = Phi_t(m)
+C13	Eq. (2.6) (modulus identity)	sec2_generating.tex:57-63	PROVED	LauretLinowitz.Paper.eq_2_6_modulus_identity	Exact sine-product formula for |T_{t,b}(k m)| and 2 ||x||_T <= |sin(pi x)| <= pi ||x||_T
+C14	Section 3 (totient enum)	sec3_small_totient.tex:3-10	PROVED	LauretLinowitz.Paper.sec_3_totient_le_8_enum	Exact 18 positive integers with phi(q) <= 8
+C15	Section 3.1 (phi(q) <= 6)	sec3_small_totient.tex:16-33	PROVED	LauretLinowitz.Paper.sec_3_1_totient_le_6	All-dimension uniqueness for all 13 orders with phi(q) <= 6
+C16	Section 3.2 (q = 15, 30)	sec3_small_totient.tex:35-104	PROVED	LauretLinowitz.Paper.sec_3_2_q15_q30	All-dimension uniqueness for q in {15, 30}
+C17	Section 3.3 (q = 24)	sec3_small_totient.tex:106-136	PROVED	LauretLinowitz.Paper.sec_3_3_q24	All-dimension uniqueness for q = 24
+C18	Lemma 4.1 (CRT lift)	sec4_band_ladder.tex:5-13	PROVED	LauretLinowitz.Paper.lem_4_1_crt_lift	Sign-equivariant CRT spike-multiplier lift m(r, sigma)
+C19	Lemma 4.2 (Fejer general)	sec4_band_ladder.tex:24-29	PROVED	LauretLinowitz.Paper.lem_4_2_fejer_general	General Fejer non-resonance bound
+C20	Lemma 4.2 (Fejer clean)	sec4_band_ladder.tex:30-34	PROVED	LauretLinowitz.Paper.lem_4_2_fejer_clean	Clean Fejer non-resonance bound under ||h beta||_T >= M / L
+C21	Theorem 4.3 (Claim)	sec4_band_ladder.tex:112-122	PROVED	LauretLinowitz.Paper.thm_4_3_bad_band_claim	Each non-tiny rival angle spoils at most one dyadic prime band
+C22	Theorem 4.3 (band-ladder)	sec4_band_ladder.tex:78-87	PROVED	LauretLinowitz.Paper.thm_4_3_band_ladder	Pigeonhole prime band-ladder spike-matching theorem
+C23	Theorem 4.4 (inverse kill)	sec4_band_ladder.tex:142-144	PROVED	LauretLinowitz.Paper.thm_4_4_inverse_kill	Cofactor elimination of the coordinatewise inverse s^{-1}
+C24	Theorem 5.1 (Step 1)	sec5_reconstruction.tex:13-18	PROVED	LauretLinowitz.Paper.thm_5_1_step1_bijection	Spike-matching map psi : R -> R is bijective
+C25	Theorem 5.1 (Step 2)	sec5_reconstruction.tex:21-30	PROVED	LauretLinowitz.Paper.thm_5_1_step2_ratio_eq	Exact full-modulus signed ratio equality R(t) = R(s)
+C26	Theorem 5.1 (Step 3)	sec5_reconstruction.tex:33-55	PROVED	LauretLinowitz.Paper.thm_5_1_step3_classif	Algebraic classification t ~ s or t ~ s^{-1}
+C27	Theorem 5.1 (reconstruction)	sec5_reconstruction.tex:5-7	PROVED	LauretLinowitz.Paper.thm_5_1_reconstruction	Spectral uniqueness on G_n(q) for q >= q_2
+C28	Lemma 6.1(1) (orbits)	sec6_density.tex:8-13	PROVED	LauretLinowitz.Paper.lem_6_1_orbit_bounds	Orbit-stabilizer reduction and #L(n, q) bounds
+C29	Lemma 6.1(2) (denom lower)	sec6_density.tex:14-17	PROVED	LauretLinowitz.Paper.lem_6_1_denom_lower	Denominator lower bound sum_{q <= x} #L(n, q) >= x^n / (8^{n-1} n!)
+C30	Lemma 6.2 (mod-16 quadratic)	sec6_density.tex:38-45	PROVED	LauretLinowitz.Paper.lem_6_2_mod16_quadratic	Mod-16 quadratic root bound K_C(q; d, h, eta_0)
+C31	Theorem 6.3 (bad density)	sec6_density.tex:78-84	PROVED	LauretLinowitz.Paper.thm_6_3_bad_density	Uniform bad-set density bound |Omega \ G_n(q)| / phi(q)^n
+C32	Remark 6.4 (LMR family)	sec6_density.tex:157-159	PROVED	LauretLinowitz.Paper.rem_6_4_lmr_family	LMR family q = r^2 t satisfies gcd(r t, q) = r t >= sqrt(q)
+C33	Conjecture 7.1	sec7_discussion_refs.tex:6-11	NOT_COUNTED	-	Open conjecture on sharp decay exponent theta_n
+C34	Conjecture 7.2	sec7_discussion_refs.tex:20-21	NOT_COUNTED	-	Open conjecture on infinite rigid families in dimension 5

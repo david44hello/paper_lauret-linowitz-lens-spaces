@@ -1,0 +1,228 @@
+version: v0.4
+project:
+  name: The Lauret–Linowitz (2024) Spectral Uniqueness Conjecture for Lens Spaces Is True
+  description: >-
+    A complete unconditional Lean 4.35.0 formalization of Theorems 1.1 and 1.2 of
+    "The Lauret–Linowitz (2024) Spectral Uniqueness Conjecture for Lens Spaces Is True"
+    (Dave Goel). The standalone Mathlib-only Palomar challenge (lean/RegistryChallenge.lean)
+    compares all seven unconditional main declarations of Theorems 1.1 and 1.2 from Lean's
+    three standard axioms (propext, Classical.choice, Quot.sound) alone, with zero custom
+    Lean axioms and zero sorry in lean/LauretLinowitz/ or lean/RegistrySolution.lean:
+    (1) Theorem 1.1 (Lauret–Linowitz Conjecture 8.6 in every odd dimension 2n - 1 >= 5,
+    plus dimension 1): the power-saving bound 1 - U_n(x) <= C x^{-1/6 + delta} for all
+    n >= 3, delta > 0, and x >= 2, the explicit x^{-1/7} bound, the asymptotic limit
+    lim_{x -> infty} U_n(x) = 1, and U_1(x) = 1 for x >= 1; and
+    (2) Theorem 1.2 (sharp all-dimension spectral rigidity classification for phi(q) <= 8):
+    among the 18 positive integers with Euler totient at most 8, every lens space of order q
+    is spectrally unique in every odd dimension 2n - 1 >= 1 if and only if
+    q in {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 15, 18, 24, 30}, together with the explicit
+    n = 5 isospectral non-isometric sharpness pairs at q = 16 and q = 20.
+    The companion 32-declaration library (LauretLinowitz.Paper.Statements and comparator/)
+    additionally proves all supporting theorems, lemmas, and named proof steps in Sections 2-6
+    unconditionally (31 of 32 declarations) plus the parenthetical n >= 1 combination given
+    3-dimensional spectral uniqueness (n = 2, Ikeda–Yamamoto 1979 and Yamamoto 1980) as an
+    explicit Prop hypothesis (excluded from RegistryChallenge.lean). Just as in the paper,
+    the formalization starts from the classical isometry classification of lens spaces
+    (Lauret–Linowitz 2024, Prop. 2.3) and the Ikeda–Yamamoto rational generating function
+    characterization of Laplace isospectrality (Ikeda–Yamamoto 1979, Thm. 3.2).
+  authors:
+  - Dave Goel
+  license: Apache-2.0
+  responsible_maintainers:
+  - Dave Goel
+classification:
+  arxiv:
+  - math.SP
+  - math.DG
+  - math.NT
+  msc2020:
+  - 58J53
+  - 53C20
+  - 11N36
+  - 11R18
+sources:
+- title: The Lauret–Linowitz (2024) Spectral Uniqueness Conjecture for Lens Spaces Is True
+  authors:
+  - Dave Goel
+  id: 10.5281/zenodo.24886958
+  type: paper
+  location: https://doi.org/10.5281/zenodo.24886958
+  relationship: formalizes
+  note: >-
+    All-versions Zenodo record (v1.01 DOI 10.5281/zenodo.24886959; source repository
+    https://github.com/david44hello/paper_lauret-linowitz-lens-spaces). All seven
+    unconditional main declarations of Theorems 1.1 and 1.2 are formalized and compared in
+    lean/RegistryChallenge.lean.
+- title: 'The spectral geometry of hyperbolic and spherical manifolds: analogies and open problems'
+  authors:
+  - Emilio A. Lauret
+  - Benjamin Linowitz
+  id: arXiv:2305.10950
+  type: paper
+  location: https://arxiv.org/abs/2305.10950
+  relationship: background
+  note: >-
+    New York J. Math. 30 (2024), 682-721. Poses Conjecture 8.6 (generic spectral uniqueness
+    of lens spaces in every odd dimension), states the classical algebraic isometry
+    classification (Prop. 2.3, eq. (1.1) of the formalized paper), and records the n = 5
+    isospectral non-isometric sharpness pairs at q = 16 and q = 20 (Table 1).
+- title: Isospectral spherical space forms and orbifolds of highest volume
+  authors:
+  - Alfredo Álzaga
+  - Emilio A. Lauret
+  id: arXiv:2409.02213
+  type: paper
+  location: https://arxiv.org/abs/2409.02213
+  relationship: background
+  note: >-
+    Rev. Un. Mat. Argentina 69 (2026), no. 1, 71-91. Proves all-dimension spectral rigidity
+    for phi(q) <= 6 (Proposition 3.1), which Theorem 1.2 independently re-proves and extends
+    to the sharp classification for all 18 orders with phi(q) <= 8.
+- title: On the spectra of 3-dimensional lens spaces
+  authors:
+  - Akira Ikeda
+  - Yoshihiko Yamamoto
+  id: 10.18910/4811
+  type: paper
+  location: https://doi.org/10.18910/4811
+  relationship: background
+  note: >-
+    Osaka J. Math. 16 (1979), no. 2, 447-469. Establishes the rational spectral generating
+    function characterization of Laplace isospectrality for lens spaces (Thm. 3.2, eq. (2.1)
+    of the formalized paper) and 3-dimensional spectral uniqueness for small orders; the
+    classical geometric equivalence between Riemannian Laplace spectrum and rational
+    generating function is the background starting point of the formalization.
+- title: On the number of lattice points in the square |x| + |y| <= u with a certain congruence condition
+  authors:
+  - Yoshihiko Yamamoto
+  id: 10.18910/8615
+  type: paper
+  location: https://doi.org/10.18910/8615
+  relationship: background
+  note: >-
+    Osaka J. Math. 17 (1980), no. 1, 9-21. Completes 3-dimensional spectral uniqueness
+    (n = 2) for all lens spaces; supplied as an explicit Prop hypothesis only in the
+    companion declaration thm_1_1_all_dim_given_dim3 (excluded from RegistryChallenge.lean).
+- title: On lens spaces which are isospectral but not isometric
+  authors:
+  - Akira Ikeda
+  id: 10.24033/asens.1384
+  type: paper
+  location: https://doi.org/10.24033/asens.1384
+  relationship: background
+  note: >-
+    Ann. Sci. École Norm. Sup. (4) 13 (1980), no. 3, 303-315. Constructs the first
+    non-isometric isospectral lens spaces in odd dimensions >= 5, establishing the
+    background phenomenon whose asymptotic rarity Theorem 1.1 proves.
+- title: Spectra of lens spaces from 1-norm spectra of congruence lattices
+  authors:
+  - Emilio A. Lauret
+  - Roberto J. Miatello
+  - Juan Pablo Rossetti
+  id: 10.1093/imrn/rnv159
+  type: paper
+  location: https://doi.org/10.1093/imrn/rnv159
+  relationship: background
+  note: >-
+    Int. Math. Res. Not. IMRN 2016, no. 4, 1054-1089. Constructs infinite isospectral
+    families at moduli q = r^2 t discussed in Remark 6.4.
+status:
+  scope: >-
+    Complete unconditional formalization of Theorems 1.1 (n >= 3 and n = 1) and 1.2
+    (phi(q) <= 8) in Lean 4.35.0 with Mathlib v4.35.0. All 7 declarations compared in
+    lean/RegistryChallenge.lean (and 31 of 32 declarations in LauretLinowitz.Paper.Statements)
+    are proved unconditionally from Lean's three standard axioms (propext, Classical.choice,
+    Quot.sound) with zero custom Lean axioms and zero sorry anywhere in lean/LauretLinowitz/
+    or lean/RegistrySolution.lean. The sole conditional declaration in the companion library
+    (thm_1_1_all_dim_given_dim3, combining n = 1 and n >= 3 with 3-dimensional uniqueness
+    n = 2 as an explicit Prop hypothesis) and the open conjectures (Conjectures 7.1 and 7.2)
+    are excluded from RegistryChallenge.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    tool_setup: >-
+      Under the author's direction, Google Gemini wrote the Lean 4 proof modules and
+      verification scripts; separate Google Gemini runs executed independent pre-proof
+      statement audit, cold build, kernel-replay, comparator, and Palomar packaging checks,
+      and a separate Google Gemini run conducted the independent mathematical-fidelity audit
+      against the frozen paper text. Google Gemini therefore participated in production,
+      verification, and review, using separate runs with zero cross-contamination between
+      authoring, independent verification, and independent statement-fidelity audit.
+fidelity:
+  divergences: >-
+    Just as in the paper, the formalization begins from the classical algebraic isometry
+    criterion eq. (1.1) (Lauret–Linowitz 2024, Prop. 2.3) and the Ikeda–Yamamoto rational
+    spectral generating function eq. (2.1) (Ikeda–Yamamoto 1979, Thm. 3.2), encoding
+    isospectrality as equality of spectralGenFun q s z and spectralGenFun q t z for all
+    z in C with z^q != 1 (equivalent to rational-function equality since all poles are q-th
+    roots of unity). Internally, three proofs replace external analytic-number-theory
+    citations with unconditional elementary proofs yielding the identical theorem statements:
+    (1) Theorem 4.3 uses an elementary Chebyshev quarter-band prime bound proved from
+    Mathlib.NumberTheory.Chebyshev in place of Rosser–Schoenfeld (1962, Cor. 1);
+    (2) Theorem 4.4 uses the elementary telescoping bound q/phi(q) <= omega(q) + 1 and an
+    elementary proof of Wigert's divisor bound tau(q) = q^{o(1)} in place of Rosser–Schoenfeld
+    (1962, Thm. 15); and (3) Section 3.2 works directly in the degree-4 maximal real subring
+    R15 = Z[2 cos(2 pi / 15)] via its residue homomorphism R15 -> F_9 and reversed-order
+    Galois embeddings. Finite case checks on small moduli (totient <= 8 for q <= 30, unit
+    groups of order <= 8, the 16-element (ZMod 2)^4 norm check, the 81-pair F_9 domain check,
+    and n = 5 non-isometry at q = 16, 20) use Lean's kernel decide tactic (zero native_decide).
+review:
+  status: agent-reviewed
+  reviewers:
+  - Google Gemini
+  notes: >-
+    An independent reader audited the frozen paper text (Zenodo 10.5281/zenodo.24886959,
+    PDF MD5 484e6d30105141ddfd27bcf9b2e7071b, TeX MD5 f8a3a2da175e0d9f489e405fcb66894d),
+    both definition modules, all 32 mapped declarations (31 unconditional plus 1 conditional
+    n >= 1 combination), the standalone 7-target RegistryChallenge/RegistrySolution pair,
+    and the machine receipts, confirming that all 32 mapped declarations are true as claimed
+    against the paper. An independent verifier executed a cold build from empty (3,598 jobs,
+    0 warnings, 3.78 GiB peak RSS), independent #print axioms (32/32 standard-only), full
+    kernel_replay.sh (17 declaration-bearing modules replayed by leanchecker, 35,534-record
+    export accepted by all 6 bundled export checkers and standalone nanoda 0.4.32), and
+    3-mode 32-target lake comparator (standard, 6-kernel --paranoid, external nanoda 0.4.32,
+    and negative mutated-statement control).
+alignment:
+  namespace: LauretLinowitzRegistry
+  statements:
+  - source: Theorem 1.1 (power-saving bound) For every n >= 3 and delta > 0, there exists C > 0 such that 1 - U_n(x) <= C x^{-1/6 + delta} for all x >= 2
+    lean: LauretLinowitzRegistry.thm_1_1_power_saving
+    module: RegistryChallenge
+    status: proved
+    note: Unconditional proof from Lean's three standard axioms alone.
+  - source: Theorem 1.1 (explicit x^{-1/7} bound) For every n >= 3, there exists C > 0 such that 1 - U_n(x) <= C x^{-1/7} for all x >= 2
+    lean: LauretLinowitzRegistry.thm_1_1_one_seventh
+    module: RegistryChallenge
+    status: proved
+    note: Unconditional proof from Lean's three standard axioms alone.
+  - source: Theorem 1.1 (Lauret–Linowitz Conjecture 8.6 for n >= 3) lim_{x -> infty} U_n(x) = 1 for every n >= 3
+    lean: LauretLinowitzRegistry.thm_1_1_tendsto_one
+    module: RegistryChallenge
+    status: proved
+    note: Unconditional proof from Lean's three standard axioms alone.
+  - source: Theorem 1.1 (dimension 1) U_1(x) = 1 for all x >= 1
+    lean: LauretLinowitzRegistry.thm_1_1_dim1
+    module: RegistryChallenge
+    status: proved
+    note: Unconditional proof from Lean's three standard axioms alone.
+  - source: Theorem 1.2 (sharp phi(q) <= 8 all-dimension classification) All-dimension spectral uniqueness holds iff q in {1,2,3,4,5,6,7,8,9,10,12,14,15,18,24,30}
+    lean: LauretLinowitzRegistry.thm_1_2_classification
+    module: RegistryChallenge
+    status: proved
+    note: Unconditional proof across all 18 orders with phi(q) <= 8, including q = 15, 24, 30 and sharpness at q = 16, 20.
+  - source: Theorem 1.2 (sharpness at q = 16, n = 5) L(16; 1,1,3,3,5) and L(16; 1,1,3,3,7) are isospectral and non-isometric
+    lean: LauretLinowitzRegistry.thm_1_2_sharp_q16
+    module: RegistryChallenge
+    status: proved
+    note: Unconditional proof via 3-line cubic factorization and kernel-checked non-isometry.
+  - source: Theorem 1.2 (sharpness at q = 20, n = 5) L(20; 1,1,3,3,7) and L(20; 1,1,3,3,9) are isospectral and non-isometric
+    lean: LauretLinowitzRegistry.thm_1_2_sharp_q20
+    module: RegistryChallenge
+    status: proved
+    note: Unconditional proof via 3-line cubic factorization and kernel-checked non-isometry.
