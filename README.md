@@ -8,6 +8,7 @@ Author: Dave Goel
 - **Public LaTeX source (v2.01):** [tex/main.tex](tex/main.tex)
 - **Zenodo (all versions):** https://doi.org/10.5281/zenodo.24886958
 - **Zenodo (v2.01):** https://doi.org/10.5281/zenodo.24912656
+- **Hexagon Math:** https://hexagonmath.org/2612.00642
 
 ## Lean 4 Formalization & Palomar Registration
 
