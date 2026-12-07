@@ -2,21 +2,22 @@
 
 Author: Dave Goel
 
-## Paper (v1.01)
+## Paper (v2.01, December 6, 2026)
 
-- **Standalone focused paper (v1.01, 26 pages, 4 figures):**
-  - Zenodo (v1.01): https://doi.org/10.5281/zenodo.24886959
+- **Standalone focused paper (v2.01, 26 pages, 4 figures):** [paper/lauret_linowitz_lens_spaces_v2.01.pdf](paper/lauret_linowitz_lens_spaces_v2.01.pdf)
+- **Public LaTeX source (v2.01):** [tex/main.tex](tex/main.tex)
+- **Zenodo (v1.01):** https://doi.org/10.5281/zenodo.24886959 *(v2.01 DOI will be linked here once published)*
 
 ## Lean 4 Formalization & Palomar Registration
 
 - **Palomar Registry Entry (`PALOMAR-2026-12-06-000082` v1, automated review: no blocking problems identified):** https://palomar-registry.org/entry?id=PALOMAR-2026-12-06-000082&version=1
   - Registers the 7 flagship unconditional declarations of Theorems 1.1 ($n \ge 3$ and $n = 1$) and 1.2 ($\varphi(q) \le 8$ classification and $q \in \{16, 20\}$ sharpness), proved in Lean 4.35.0 (`module` mode) from Lean's three standard axioms alone (`propext`, `Classical.choice`, `Quot.sound`) with zero custom axioms, zero `native_decide`, and zero `sorry` in `lean/LauretLinowitz/` and `lean/RegistrySolution.lean`, checked with `lake comparator` using `nanoda 0.4.32` and `con-ron`.
-- **[lean/](lean/)** — Lean 4.35.0 formalization (library `LauretLinowitz`, Mathlib `v4.35.0`): all 32 mapped declarations (31 unconditional plus 1 explicitly parameterized combination with Ikeda–Yamamoto 1979 / Yamamoto 1980 for $n = 2$), Palomar registry challenge/solution pair (`RegistryChallenge.lean`, `RegistrySolution.lean`, `formalization.yaml`), and verification scripts. Start with [lean/README.md](lean/README.md) and [lean/WHAT_TO_READ.md](lean/WHAT_TO_READ.md).
+- **[lean/](lean/)** — Lean 4.35.0 formalization (library `LauretLinowitz`, Mathlib `v4.35.0`; tagged [`v2.00`](https://github.com/david44hello/paper_lauret-linowitz-lens-spaces/tree/v2.00/lean)): all 32 mapped declarations (31 unconditional plus 1 explicitly parameterized combination with Ikeda–Yamamoto 1979 / Yamamoto 1980 for $n = 2$), Palomar registry challenge/solution pair (`RegistryChallenge.lean`, `RegistrySolution.lean`, `formalization.yaml`), and verification scripts. Start with [lean/README.md](lean/README.md) and [lean/WHAT_TO_READ.md](lean/WHAT_TO_READ.md).
 - **[comparator/](comparator/)** — standalone 32-target full-library `lake comparator` challenge (`Challenge.lean`), configuration (`comparator.json`), and instructions. See [comparator/README.md](comparator/README.md).
 
 ## What is in this repository
 
-- `paper/` — frozen PDF of the paper (`lauret_linowitz_lens_spaces_v1.01.pdf`).
+- `paper/` — frozen PDF of the paper (`lauret_linowitz_lens_spaces_v2.01.pdf`).
 - `tex/` — public LaTeX source for the paper.
 - `lean/` — Lean 4 formalization, Palomar registry challenge/solution pair, and verification scripts.
 - `comparator/` — full 32-target `lake comparator` challenge and configuration.

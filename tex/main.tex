@@ -83,7 +83,7 @@
 
 \title{\Large\bfseries The Lauret--Linowitz (2024) Spectral Uniqueness Conjecture\\ for Lens Spaces Is True}
 \author{Dave Goel}
-\date{\small First version: December 6, 2026. This version (1.01): December 6, 2026.}
+\date{\small First version: December 6, 2026. This version (2.01): December 6, 2026.}
 
 \begin{document}
 \maketitle
@@ -91,7 +91,7 @@
 \begin{abstract}
 Since Mark Kac asked ``Can one hear the shape of a drum?'' and Scott Wolpert proved that a generic hyperbolic surface or flat torus is uniquely determined up to isometry by its Laplace spectrum, a central open problem in positive constant curvature has been whether the same generic rigidity holds for lens spaces. Although non-isometric isospectral lens spaces exist in every odd dimension five and higher, Lauret and Linowitz (2024) conjectured that in every odd dimension, asymptotically $100\%$ of all lens spaces are spectrally unique, and posed the companion problem of identifying pairs $(n, q)$---and in particular quotient orders $q$ across all dimensions---that admit no isospectral pairs.
 
-We prove the Lauret--Linowitz conjecture in full across every odd dimension, with a dimension-independent power-saving exponent: for each odd dimension $2n - 1 \ge 5$ (dimensions $1$ and $3$ being already known to be rigid) and every $\delta > 0$, the fraction of non-unique isometry classes of lens spaces of quotient order at most $x$ is $O_{n,\delta}(x^{-1/6+\delta})$ (in particular, $O_n(x^{-1/7})$). We also break the $\phi(q) \le 6$ rigidity barrier of \'Alzaga and Lauret (2026) to complete the sharp all-dimension classification across all eighteen orders with Euler totient at most $8$: proving all-dimension spectral uniqueness for $q \in \{15, 24, 30\}$ and giving a three-line algebraic verification of the known $9$-dimensional isospectral pairs at $q \in \{16, 20\}$. All proofs are elementary, self-contained, and computer-free.
+We prove the Lauret--Linowitz conjecture. Moreover, we obtain a dimension-independent power-saving rate: for every odd dimension $2n - 1 \ge 5$ (dimensions $1$ and $3$ being already known to be rigid) and every $\delta > 0$, the fraction of non-unique isometry classes of lens spaces of quotient order at most $x$ is $O_{n,\delta}(x^{-1/6+\delta})$ (in particular, $O_n(x^{-1/7})$). We also break the $\phi(q) \le 6$ rigidity barrier of \'Alzaga and Lauret (2026) to complete the sharp all-dimension classification across all eighteen orders with Euler totient at most $8$: proving all-dimension spectral uniqueness for $q \in \{15, 24, 30\}$ and giving a three-line algebraic verification of the known $9$-dimensional isospectral pairs at $q \in \{16, 20\}$. All proofs are elementary, self-contained, and computer-free. These results are verified in Lean.\footnote{Theorems~1.1 ($n \ge 3$ and $n = 1$) and~1.2 are proved in Lean~4 from Lean's three standard axioms alone, checked with lake comparator using nanoda 0.4.32, and registered on Palomar at \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-06-000082&version=1} with Lean source at \url{https://github.com/david44hello/paper_lauret-linowitz-lens-spaces/tree/v2.00/lean}}
 \end{abstract}
 
 \input{figures/fig1_before_after}

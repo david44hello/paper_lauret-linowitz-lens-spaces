@@ -1,27 +1,20 @@
-\section{Discussion and Open Directions}\label{sec:discussion}
+\section{Discussion}\label{sec:discussion}
 
 Theorems~\ref{thm:main-density} and~\ref{thm:small-totient} place positively curved lens spaces alongside flat tori and compact hyperbolic surfaces: despite the existence of non-isometric isospectral pairs in every odd dimension $2n - 1 \ge 5$, generic spectral rigidity holds across all dimensions with a dimension-independent power saving, and the low-totient regime $\phi(q) \le 8$ separates cleanly into sixteen all-dimension rigid orders (extending~\cite[Proposition~3.1]{AL26} to $q \in \{15, 24, 30\}$) and two sharp failures at $q \in \{16, 20\}$. Several natural questions emerge from this picture.
 
-\medskip
-\noindent\textbf{Conjecture 7.1 (Sharp power-saving exponent).}
-\emph{For every integer $n \ge 3$, define the optimal decay exponent}
+Motivated by the rapid empirical decay in~\cite[Table~3]{LL24} (Figure~\ref{fig:decay-plot}) and the structure of known composite-order isospectral families~\cite[\S 6]{LMR16}, we suspect the true decay exponent is substantially larger than $1/6$:
+
+\begin{conjecture}[Sharp power-saving exponent]\label{conj:exponent}
+For every integer $n \ge 3$, define the optimal decay exponent
 \[
 \theta_n := \sup\bigl\{\theta > 0 : 1 - \mathcal{U}_n(x) \ll_n x^{-\theta}\bigr\}.
 \]
-\emph{Theorem~\ref{thm:main-density} establishes $\theta_n \ge \frac{1}{6}$ uniformly in $n$. We conjecture that $\theta_n \ge \frac{1}{2}$ for every $n \ge 3$, and moreover that $\theta_n$ grows strictly with $n$ (in particular, $\theta_3 \ge 1$, consistent with the numerical data of~\cite[Table~3]{LL24} shown in Figure~\ref{fig:decay-plot}).}
+Theorem~\ref{thm:main-density} establishes $\theta_n \ge \frac{1}{6}$ uniformly in $n$. We conjecture that $\theta_3 \ge 1$ and that $\theta_n$ grows strictly with $n$ (in particular, $\theta_n \ge 1$ for every $n \ge 3$).
+\end{conjecture}
 
-\medskip
-The bottleneck $1/6$ in our proof comes from balancing the large-gcd exclusion \textup{(G1)} (density $q^{-\alpha}$) against the zero-discriminant reciprocal congruence in Case~4c of \textup{(G3a)} (density $q^{-1/2 + 2\alpha + 3\kappa}$). Sharper bounds on simultaneous small-ratio congruences, or replacing the single-prime spike with a multi-prime resonance test, may well push the provable exponent closer to $1/2$ or beyond.
+The bottleneck $1/6$ in our proof comes from balancing the large-gcd exclusion \textup{(G1)} (density $q^{-\alpha}$) against the zero-discriminant reciprocal congruence in Case~4c of \textup{(G3a)} (density $q^{-1/2 + 2\alpha + 3\kappa}$). Sharper bounds on simultaneous small-ratio congruences, or replacing the single-prime spike with a multi-prime resonance test, may well push the provable exponent closer to $1/2$ or beyond. On the other hand, the $q = r^2 t$ congruence-lattice families of~\cite[\S 6]{LMR16} already show that $1 - \mathcal{U}_n(x)$ cannot decay faster than polynomially in $x$ (yielding $\theta_n \le n/2$).
 
-\medskip
-In dimension $5$ ($n = 3$), non-isometric isospectral lens spaces occur for the small primes $q \in \{11, 13, 17, 19\}$ (\cite[Tables~1--2]{LL24}), whereas no $5$-dimensional isospectral pairs appear for larger primes or for odd prime powers $3^a$ and $5^a$ in low-order searches. This motivates a sharp fixed-dimension counterpart to Theorem~\ref{thm:small-totient}:
-
-\medskip
-\noindent\textbf{Conjecture 7.2 (Infinite rigid families in dimension $5$).}
-\emph{In dimension $5$ ($n = 3$), we conjecture that $\unique(3, q) = \lens(3, q)$ holds for every prime $q \ge 23$, every prime power $q = 3^a$ ($a \ge 1$), and every prime power $q = 5^a$ ($a \ge 1$).}
-
-\medskip
-Beyond $\phi(q) \le 8$, extending the all-dimension classification of Theorem~\ref{thm:small-totient} to larger totient values ($\phi(q) = 10, 12, \dots$) remains open; already at $\phi(q) = 10$ the prime $q = 11$ admits Ikeda's $5$-dimensional pair $L(11; 1, 2, 3) \cong_{\mathrm{spec}} L(11; 1, 2, 4)$, whereas higher-totient composite orders without supplementary cosine symmetry such as $q = 42$ may reveal further all-dimension rigid moduli. Equally inviting is determining the exact largest volume of isospectral $(2n-1)$-dimensional spherical space forms in the remaining dimensions (namely $n = 6$ and $n \equiv 0, 4 \pmod 5$) not covered by~\cite[Theorem~1.5]{AL26}, where~\cite[Table~2]{LL24} suggests that $q = 13$ and $q = 16$ govern the largest-volume pairs across broad congruence progressions.
+Two further questions remain open. First, in fixed dimension $5$ ($n = 3$), non-isometric isospectral lens spaces occur for the small primes $q \in \{11, 13, 17, 19\}$ (\cite[Tables~1--2]{LL24}), whereas composite prime powers $q = r^2$ eventually admit $5$-dimensional isospectral twins (such as $q = 49, 64$ and higher powers like $q = 5^4 = 625$ and $q = 3^6 = 729$ via the $q = r^2$ shift construction of~\cite[\S 6]{LMR16}); it remains open whether $\unique(3, q) = \lens(3, q)$ holds for every sufficiently large prime $q$ (or indeed every prime $q \ge 23$). Second, beyond $\phi(q) \le 8$, it remains open whether any quotient order $q$ with $\phi(q) > 8$ is all-dimension spectrally rigid at all---that is, whether the sixteen orders of Theorem~\ref{thm:small-totient} already form the complete list. Indeed, every order with $\phi(q) \in \{10, 12\}$ admits non-isometric isospectral lens spaces: $q \in \{11, 22, 13, 26, 28\}$ fail already at $n = 3$, $q \in \{21, 42\}$ fail at $n = 4$ (for instance $L(42; 1, 5, 11, 13) \cong_{\mathrm{spec}} L(42; 1, 5, 11, 17)$), and $q = 36$ fails at $n = 7$ via $L(36; 1, 1, 5, 5, 7, 7, 11) \cong_{\mathrm{spec}} L(36; 1, 1, 5, 5, 7, 7, 13)$. Equally inviting is determining the exact largest volume of isospectral $(2n-1)$-dimensional spherical space forms in the remaining dimensions (namely $n = 6$ and $n \equiv 0, 4 \pmod 5$) not covered by~\cite[Theorem~1.5]{AL26}, where~\cite[Table~2]{LL24} suggests that $q = 13$ and $q = 16$ govern the largest-volume pairs across broad congruence progressions.
 
 \section*{Acknowledgments}
 This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author takes full responsibility for the paper.
@@ -37,8 +30,8 @@ Rev.\ Un.\ Mat.\ Argentina \textbf{69} (2026), no.~1, 71--91,
 \bibitem{CL26}
 M.~Colantonio and E.~A. Lauret,
 \emph{The fundamental group of a spherical space form is not audible},
-preprint (2026),
-\url{https://arxiv.org/abs/2602.12939}
+Doc.\ Math.\ (2026), published online,
+\url{https://doi.org/10.4171/dm/1102}
 
 \bibitem{Gordon00}
 C.~Gordon,
