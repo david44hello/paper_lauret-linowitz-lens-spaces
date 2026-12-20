@@ -1,28 +1,32 @@
 # The Lauret–Linowitz (2024) Spectral Uniqueness Conjecture for Lens Spaces Is True
 
-Author: Dave Goel
+Author: Dave Goel (ORCID: https://orcid.org/0009-0008-7568-1943)
 
-## Paper (v2.01, December 6, 2026)
+## Paper (v3, December 20, 2026)
 
-- **Standalone focused paper (v2.01, 26 pages, 4 figures):** [paper/lauret_linowitz_lens_spaces_v2.01.pdf](paper/lauret_linowitz_lens_spaces_v2.01.pdf)
-- **Public LaTeX source (v2.01):** [tex/main.tex](tex/main.tex)
+- **Paper (v3, 26 pages, 4 figures):** [paper/Goel_the_lauret_linowitz_2024_spectral_uniqueness_conjecture_for_lens_spaces_is_true_v3.pdf](paper/Goel_the_lauret_linowitz_2024_spectral_uniqueness_conjecture_for_lens_spaces_is_true_v3.pdf)
+- **Public LaTeX source (v3):** [tex/Goel_the_lauret_linowitz_2024_spectral_uniqueness_conjecture_for_lens_spaces_is_true_v3.tex](tex/Goel_the_lauret_linowitz_2024_spectral_uniqueness_conjecture_for_lens_spaces_is_true_v3.tex)
 - **Zenodo (all versions):** https://doi.org/10.5281/zenodo.24886958
-- **Zenodo (v2.01):** https://doi.org/10.5281/zenodo.24912656
+- **Zenodo (v3):** https://doi.org/10.5281/zenodo.25457735
 - **Hexagon Math:** https://hexagonmath.org/2612.00642
+- **Cryptographic timestamp proofs:** [timestamps](https://github.com/david44hello/paper_lauret-linowitz-lens-spaces/tree/main/timestamps)
+
+Version v3 standardizes the front-page Lean verification wording and public chronology; the mathematics and Lean 4 formalization are unchanged.
 
 ## Lean 4 Formalization & Palomar Registration
 
-- **Palomar Registry Entry (`PALOMAR-2026-12-06-000082` v1, automated review: no blocking problems identified):** https://palomar-registry.org/entry?id=PALOMAR-2026-12-06-000082&version=1
-  - Registers the 7 flagship unconditional declarations of Theorems 1.1 ($n \ge 3$ and $n = 1$) and 1.2 ($\varphi(q) \le 8$ classification and $q \in \{16, 20\}$ sharpness), proved in Lean 4.35.0 (`module` mode) from Lean's three standard axioms alone (`propext`, `Classical.choice`, `Quot.sound`) with zero custom axioms, zero `native_decide`, and zero `sorry` in `lean/LauretLinowitz/` and `lean/RegistrySolution.lean`, checked with `lake comparator` using `nanoda 0.4.32` and `con-ron`.
-- **[lean/](lean/)** — Lean 4.35.0 formalization (library `LauretLinowitz`, Mathlib `v4.35.0`; tagged [`v2.00`](https://github.com/david44hello/paper_lauret-linowitz-lens-spaces/tree/v2.00/lean)): all 32 mapped declarations (31 unconditional plus 1 explicitly parameterized combination with Ikeda–Yamamoto 1979 / Yamamoto 1980 for $n = 2$), Palomar registry challenge/solution pair (`RegistryChallenge.lean`, `RegistrySolution.lean`, `formalization.yaml`), and verification scripts. Start with [lean/README.md](lean/README.md) and [lean/WHAT_TO_READ.md](lean/WHAT_TO_READ.md).
+- **Palomar Registry Entry (`PALOMAR-2026-12-06-000082` v1):** https://palomar-registry.org/entry?id=PALOMAR-2026-12-06-000082&version=1
+  - Registers the 7 unconditional declarations of Theorems 1.1 (n ≥ 3 and n = 1) and 1.2 (φ(q) ≤ 8 classification and q ∈ {16, 20} sharpness) on tag [`v2.01`](https://github.com/david44hello/paper_lauret-linowitz-lens-spaces/tree/v2.01/lean), proved in Lean 4.35.0 (`module` mode) from Lean's three standard axioms alone (`propext`, `Classical.choice`, `Quot.sound`) with zero custom axioms, zero `native_decide`, and zero `sorry` in `lean/LauretLinowitz/` and `lean/RegistrySolution.lean`, checked with `lake comparator` using `nanoda 0.4.32` and `con-ron`.
+- **[lean/](lean/)** — Lean 4.35.0 formalization (library `LauretLinowitz`, Mathlib `v4.35.0`; tagged [`v2.00`](https://github.com/david44hello/paper_lauret-linowitz-lens-spaces/tree/v2.00/lean)): all 32 mapped declarations (31 unconditional plus 1 explicitly parameterized combination with Ikeda–Yamamoto 1979 / Yamamoto 1980 for n = 2), Palomar registry challenge/solution pair (`RegistryChallenge.lean`, `RegistrySolution.lean`, `formalization.yaml`), and verification scripts. Start with [lean/README.md](lean/README.md).
 - **[comparator/](comparator/)** — standalone 32-target full-library `lake comparator` challenge (`Challenge.lean`), configuration (`comparator.json`), and instructions. See [comparator/README.md](comparator/README.md).
 
 ## What is in this repository
 
-- `paper/` — frozen PDF of the paper (`lauret_linowitz_lens_spaces_v2.01.pdf`).
-- `tex/` — public LaTeX source for the paper.
+- `paper/` — frozen PDF of the paper (`Goel_the_lauret_linowitz_2024_spectral_uniqueness_conjecture_for_lens_spaces_is_true_v3.pdf`, v3, 26 pages).
+- `tex/` — public LaTeX source for the paper (v3).
 - `lean/` — Lean 4 formalization, Palomar registry challenge/solution pair, and verification scripts.
 - `comparator/` — full 32-target `lake comparator` challenge and configuration.
+- `SHA256SUMS` — SHA-256 checksums for the tracked repository files.
 
 ## How to verify
 
@@ -41,5 +45,5 @@ PASS Build, source scan and mapped declaration audit.
 
 ## Licensing
 
-- **Paper PDF and LaTeX source (`paper/`, `tex/`):** Copyright (C) Dave Goel 2026--now. All rights reserved.
-- **Lean 4 formalization, comparator, and repository code (`lean/`, `comparator/`):** Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see [LICENSE](LICENSE) and [NOTICE](NOTICE).
+- **Paper PDF and LaTeX source (`paper/`, `tex/`):** Copyright (C) Dave Goel 2026–present. All rights reserved.
+- **Lean 4 formalization, comparator, and repository code (`lean/`, `comparator/`):** Copyright (C) Dave Goel 2026–present. Licensed under the Apache License 2.0; see [LICENSE](LICENSE) and [NOTICE](NOTICE).
