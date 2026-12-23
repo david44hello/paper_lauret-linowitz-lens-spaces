@@ -9,7 +9,7 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 - **Proof Package Generated:** `2026-12-23 03:39:51 UTC`
 - **Manifest (`SHA256SUMS.txt`) SHA-256:** `df667b15653bdd6926cd6bfb5cfae17b5450e3d355a6c8b5c7b83ef92ff73f83`
 - **RFC 3161 Trusted Timestamp (Instant UTC):** **VERIFIED — 2026-12-23 03:39:50 UTC** (signed by DigiCert, serial `0x64236B870A9795A125B7169CD9CCFC75`; verified locally with OpenSSL against system CA root bundle)
-- **OpenTimestamps (Bitcoin Blockchain):** **Pending Bitcoin confirmation — submitted 2026-12-23 03:39 UTC** (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- **OpenTimestamps (Bitcoin Blockchain):** **Confirmed in Bitcoin block #981270 at 2026-12-23 03:56:44 UTC** (block hash `00000000000000000001ebf01f7dd0538ecbb0bcbcbde857f33f7096a5a278e3`; cryptographically verified merkle root)
 
 ## Certified Files & Exact SHA-256 Fingerprints
 | File | Size (bytes) | SHA-256 |
@@ -21,8 +21,8 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 ## Cryptographic Proof Files in This Folder
 - **RFC 3161 (`.tsr`):** `SHA256SUMS.txt.tsr` certifies `SHA256SUMS.txt` (SHA-256 `df667b15653bdd6926cd6bfb5cfae17b5450e3d355a6c8b5c7b83ef92ff73f83`) at **`2026-12-23 03:39:50 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
 - **RFC 3161 (`.tsr`):** `Goel_the_lauret_linowitz_2024_spectral_uniqueness_conjecture_for_lens_spaces_is_true_v4_frozen.pdf.tsr` certifies `Goel_the_lauret_linowitz_2024_spectral_uniqueness_conjecture_for_lens_spaces_is_true_v4_frozen.pdf` (SHA-256 `a25737b91e33db403ad83d95f407f4d1321f09f6d50d968430b7f8863027740a`) at **`2026-12-23 03:39:50 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
-- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `df667b15653bdd6926cd6bfb5cfae17b5450e3d355a6c8b5c7b83ef92ff73f83`) — **Pending Bitcoin confirmation — submitted 2026-12-23 03:39 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
-- **OpenTimestamps (`.ots`):** `Goel_the_lauret_linowitz_2024_spectral_uniqueness_conjecture_for_lens_spaces_is_true_v4_frozen.pdf.ots` certifies `Goel_the_lauret_linowitz_2024_spectral_uniqueness_conjecture_for_lens_spaces_is_true_v4_frozen.pdf` (SHA-256 `a25737b91e33db403ad83d95f407f4d1321f09f6d50d968430b7f8863027740a`) — **Pending Bitcoin confirmation — submitted 2026-12-23 03:39 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
+- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `df667b15653bdd6926cd6bfb5cfae17b5450e3d355a6c8b5c7b83ef92ff73f83`) — **Confirmed in Bitcoin block #981270 at `2026-12-23 03:56:44 UTC`** (block `00000000000000000001ebf01f7dd0538ecbb0bcbcbde857f33f7096a5a278e3`).
+- **OpenTimestamps (`.ots`):** `Goel_the_lauret_linowitz_2024_spectral_uniqueness_conjecture_for_lens_spaces_is_true_v4_frozen.pdf.ots` certifies `Goel_the_lauret_linowitz_2024_spectral_uniqueness_conjecture_for_lens_spaces_is_true_v4_frozen.pdf` (SHA-256 `a25737b91e33db403ad83d95f407f4d1321f09f6d50d968430b7f8863027740a`) — **Confirmed in Bitcoin block #981270 at `2026-12-23 03:56:44 UTC`** (block `00000000000000000001ebf01f7dd0538ecbb0bcbcbde857f33f7096a5a278e3`).
 
 ## Public Links & Third-Party Web Archives
 - **Zenodo:** https://doi.org/10.5281/zenodo.25550739
