@@ -1,0 +1,230 @@
+version: v0.4
+project:
+  name: The Lauret–Linowitz (2024) Spectral Uniqueness Conjecture for Lens Spaces Is True
+  description: >-
+    The eight compared theorems are Theorems 1.1 and 1.2 of the paper on lens spaces L(q; s)
+    of dimension 2n - 1, given by n units s_1, ..., s_n modulo q, for n >= 1 and q >= 1. Two
+    published theorems enter as definitions and are not proved here. Two lens spaces are called
+    isometric if a permutation, signs and a common unit take one tuple to the other (Lauret and
+    Linowitz 2024, Proposition 2.3), and isospectral if their generating functions agree for all
+    z in C with z^q != 1 (Ikeda and Yamamoto 1979, Theorem 3.2). From there on nothing is
+    assumed. U_n(x) is the number of isometry classes of order 1 <= q <= floor(x) that are
+    determined by their spectrum, divided by the number of all classes of order
+    1 <= q <= floor(x). (Theorem 1.1) For every n >= 3 and every delta > 0 there is a constant
+    C > 0 with 1 - U_n(x) <= C x^{-1/6 + delta} for all real x >= 2, and there is a constant
+    C > 0 with 1 - U_n(x) <= C x^{-1/7} for all real x >= 2. U_n(x) tends to 1 as x -> +infty
+    for every n >= 3 and for every n >= 1. For n = 1, U_1(x) = 1 for all real x >= 1. The case
+    n = 2 is a known theorem of Ikeda and Yamamoto (1979) and Yamamoto (1980), and it is proved
+    here, too. (Theorem 1.2) Among the 18 positive integers q >= 1 with phi(q) <= 8, every lens
+    space of order q is determined by its spectrum in every dimension 2n - 1, n >= 1, if and
+    only if q is one of 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 15, 18, 24, 30. For n = 5,
+    L(16; 1,1,3,3,5) and L(16; 1,1,3,3,7) are isospectral and not isometric, and so are
+    L(20; 1,1,3,3,7) and L(20; 1,1,3,3,9).
+  authors:
+  - Dave Goel
+  license: Apache-2.0
+  responsible_maintainers:
+  - Dave Goel
+classification:
+  arxiv:
+  - math.SP
+  - math.DG
+  - math.NT
+  msc2020:
+  - 58J53
+  - 53C20
+  - 11N36
+  - 11R18
+sources:
+- title: The Lauret–Linowitz (2024) Spectral Uniqueness Conjecture for Lens Spaces Is True
+  authors:
+  - Dave Goel
+  id: 10.5281/zenodo.24886958
+  type: paper
+  location: https://doi.org/10.5281/zenodo.24886958
+  relationship: formalizes
+  note: >-
+    Version 4 of the paper (Zenodo v4 DOI 10.5281/zenodo.25550739; all-versions DOI
+    10.5281/zenodo.24886958; source repository
+    https://github.com/david44hello/paper_lauret-linowitz-lens-spaces). Updates the earlier
+    entry PALOMAR-2026-12-06-000082 (version 1, 7 statements) by adding the all-dimension limit
+    thm_1_1_all_dim for every n >= 1, with the 3-dimensional (n = 2) theorem of Ikeda–Yamamoto
+    (1979) and Yamamoto (1980) proved here.
+- title: 'The spectral geometry of hyperbolic and spherical manifolds: analogies and open problems'
+  authors:
+  - Emilio A. Lauret
+  - Benjamin Linowitz
+  id: arXiv:2305.10950
+  type: paper
+  location: https://arxiv.org/abs/2305.10950
+  relationship: background
+  note: >-
+    Proposition 2.3 is the definition of isometric here (eq. (1.1) of the formalized paper)
+    and is not proved in Lean. New York J. Math. 30 (2024), 682-721. Also poses Conjecture 8.6
+    and records the n = 5 isospectral non-isometric pairs at q = 16 and q = 20 (Table 1).
+- title: Isospectral spherical space forms and orbifolds of highest volume
+  authors:
+  - Alfredo Álzaga
+  - Emilio A. Lauret
+  id: arXiv:2409.02213
+  type: paper
+  location: https://arxiv.org/abs/2409.02213
+  relationship: background
+  note: >-
+    Rev. Un. Mat. Argentina 69 (2026), no. 1, 71-91. Proves all-dimension spectral rigidity
+    for phi(q) <= 6 (Proposition 3.1), which Theorem 1.2 independently re-proves and extends
+    to the sharp classification for all 18 orders with phi(q) <= 8.
+- title: On the spectra of 3-dimensional lens spaces
+  authors:
+  - Akira Ikeda
+  - Yoshihiko Yamamoto
+  id: 10.18910/4811
+  type: paper
+  location: https://doi.org/10.18910/4811
+  relationship: background
+  note: >-
+    Theorem 3.2 is the definition of isospectral here (eq. (2.1) of the formalized paper)
+    and is not proved in Lean. Osaka J. Math. 16 (1979), no. 2, 447-469. Also establishes
+    3-dimensional spectral uniqueness for orders that are a prime power or twice a prime power.
+- title: On the number of lattice points in the square |x| + |y| <= u with a certain congruence condition
+  authors:
+  - Yoshihiko Yamamoto
+  id: 10.18910/8615
+  type: paper
+  location: https://doi.org/10.18910/8615
+  relationship: background
+  note: >-
+    Osaka J. Math. 17 (1980), no. 1, 9-21. Completes 3-dimensional spectral uniqueness
+    (n = 2) for all lens spaces; proved here in LauretLinowitz/Proofs/Dim3Cotangent.lean
+    through Dim3Yamamoto.lean (theorem dim3_spectral_uniqueness_proved).
+- title: On lens spaces which are isospectral but not isometric
+  authors:
+  - Akira Ikeda
+  id: 10.24033/asens.1384
+  type: paper
+  location: https://doi.org/10.24033/asens.1384
+  relationship: background
+  note: >-
+    Ann. Sci. École Norm. Sup. (4) 13 (1980), no. 3, 303-315. Constructs the first
+    non-isometric isospectral lens spaces in odd dimensions >= 5, establishing the
+    background phenomenon whose asymptotic rarity Theorem 1.1 proves.
+- title: Spectra of lens spaces from 1-norm spectra of congruence lattices
+  authors:
+  - Emilio A. Lauret
+  - Roberto J. Miatello
+  - Juan Pablo Rossetti
+  id: 10.1093/imrn/rnv159
+  type: paper
+  location: https://doi.org/10.1093/imrn/rnv159
+  relationship: background
+  note: >-
+    Int. Math. Res. Not. IMRN 2016, no. 4, 1054-1089. Constructs infinite isospectral
+    families at moduli q = r^2 t discussed in Remark 6.4.
+status:
+  scope: >-
+    Formalization of Theorems 1.1 (all n >= 1, including n = 2) and 1.2 (phi(q) <= 8) of
+    version 4 of the paper in Lean 4.35.0 with Mathlib v4.35.0. Two published theorems enter
+    as definitions and are not proved in Lean: Isometric (Lauret–Linowitz 2024, Prop. 2.3)
+    and Isospectral (Ikeda–Yamamoto 1979, Thm. 3.2). From there on nothing is assumed: all 8
+    compared statements and 32 statements for the numbered theorems, lemmas and remarks and named proof steps of
+    Sections 1-6 (LauretLinowitz.Paper.Statements) are proved from Lean's three standard axioms
+    (propext, Classical.choice, Quot.sound) alone. Not formalized: the two published criteria themselves, the words in Theorem 1.2 that n = 5 is the smallest n with such a pair (cited from Lauret and Linowitz 2024, Table 2), Remark 6.4 except for gcd(rt, q) = rt >= sqrt(q) with q = r^2 t, the open Conjecture 7.1 and the other statements of Section 7, and the tables and figures.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models: [Claude, Gemini, ChatGPT]
+    tool_setup: "Written with the help of AI: Claude, Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    Two published theorems enter as definitions and are not proved here: Isometric encodes
+    eq. (1.1) (Lauret–Linowitz 2024, Prop. 2.3), and Isospectral encodes equality of
+    spectralGenFun q s z and spectralGenFun q t z for all z in C with z^q != 1 (eq. (2.1),
+    Ikeda–Yamamoto 1979, Thm. 3.2; equivalent to rational-function equality since all poles
+    are q-th roots of unity). From those two definitions on, nothing is assumed. Internally,
+    four parts of the library replace external literature citations in version 4 of the paper
+    with self-contained proofs from Mathlib yielding the identical theorem statements:
+    (1) Theorem 4.3 uses an elementary Chebyshev quarter-band prime bound proved from
+    Mathlib.NumberTheory.Chebyshev in place of Rosser–Schoenfeld (1962, Cor. 1);
+    (2) Theorem 4.4 uses the elementary telescoping bound q/phi(q) <= omega(q) + 1 and an
+    elementary proof of Wigert's divisor bound tau(q) = q^{o(1)} in place of
+    Rosser–Schoenfeld (1962, Thm. 15); (3) Section 3.2 works directly in the degree-4 maximal
+    real subring R15 = Z[2 cos(2 pi / 15)] via its residue homomorphism R15 -> F_9 and
+    reversed-order Galois embeddings; and (4) Theorem 1.1 in dimension 3 (n = 2) proves
+    3-dimensional lens-space spectral uniqueness from Mathlib alone (Dim3Cotangent.lean,
+    Dim3Bridge.lean, Dim3YamamotoSetup.lean, Dim3Yamamoto.lean) following Ikeda–Yamamoto
+    (1979) and Yamamoto (1980). Finite case checks on small moduli use Lean's kernel decide
+    tactic (no native_decide).
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: LauretLinowitzRegistry
+  statements:
+  - source: >-
+      Theorem 1.1 (power-saving bound): for every natural number n >= 3 and every real
+      delta > 0, there exists a real constant C > 0 such that
+      1 - U_n(x) <= C x^{-1/6 + delta} for all real x >= 2
+    lean: LauretLinowitzRegistry.thm_1_1_power_saving
+    module: RegistryChallenge
+    status: proved
+    note: Proved from the two published criteria (Isometric, Isospectral) with nothing else assumed, for every n >= 3 and delta > 0, with one constant C > 0 for all real x >= 2.
+  - source: >-
+      Theorem 1.1 (explicit x^{-1/7} bound): for every natural number n >= 3, there exists a
+      real constant C > 0 such that 1 - U_n(x) <= C x^{-1/7} for all real x >= 2
+    lean: LauretLinowitzRegistry.thm_1_1_one_seventh
+    module: RegistryChallenge
+    status: proved
+    note: Proved from the two published criteria (Isometric, Isospectral) with nothing else assumed, for every n >= 3, with one constant C > 0 for all real x >= 2.
+  - source: >-
+      Theorem 1.1 (Lauret–Linowitz Conjecture 8.6 for n >= 3): for every natural number
+      n >= 3, U_n(x) -> 1 as real x -> +infty
+    lean: LauretLinowitzRegistry.thm_1_1_tendsto_one
+    module: RegistryChallenge
+    status: proved
+    note: Proved from the two published criteria (Isometric, Isospectral) with nothing else assumed, for all n >= 3.
+  - source: >-
+      Theorem 1.1 (dimension 1): for every real x >= 1, U_1(x) = 1
+    lean: LauretLinowitzRegistry.thm_1_1_dim1
+    module: RegistryChallenge
+    status: proved
+    note: Proved from the two published criteria (Isometric, Isospectral) with nothing else assumed, for all real x >= 1.
+  - source: >-
+      Theorem 1.1 (Lauret–Linowitz Conjecture 8.6 for all n >= 1): for every natural number
+      n >= 1 (every odd dimension 2n - 1 >= 1, including n = 1, n = 2, and n >= 3),
+      U_n(x) -> 1 as real x -> +infty
+    lean: LauretLinowitzRegistry.thm_1_1_all_dim
+    module: RegistryChallenge
+    status: proved
+    note: Proved from the two published criteria (Isometric, Isospectral) with nothing else assumed, for every n >= 1, combining n = 1, n >= 3, and the internal proof of 3-dimensional spectral uniqueness (n = 2, Ikeda–Yamamoto 1979 and Yamamoto 1980).
+  - source: >-
+      Theorem 1.2 (sharp phi(q) <= 8 all-dimension classification): for every natural number
+      q >= 1 with phi(q) <= 8, every lens-space isometry class L in LensClass n q is
+      spectrally unique for every natural number n >= 1 if and only if
+      q in {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 15, 18, 24, 30}
+    lean: LauretLinowitzRegistry.thm_1_2_classification
+    module: RegistryChallenge
+    status: proved
+    note: Proved from the two published criteria (Isometric, Isospectral) with nothing else assumed, across all 18 positive integers q >= 1 with phi(q) <= 8 and all n >= 1, including q = 15, 24, 30 and sharpness at q = 16, 20.
+  - source: >-
+      Theorem 1.2 (sharpness at q = 16, n = 5): the unit tuples (1, 1, 3, 3, 5) and
+      (1, 1, 3, 3, 7) in ((Z/16Z)^x)^5 are isospectral (equal Ikeda–Yamamoto rational
+      generating functions for all z in C with z^16 != 1) and non-isometric
+    lean: LauretLinowitzRegistry.thm_1_2_sharp_q16
+    module: RegistryChallenge
+    status: proved
+    note: Proved from the two published criteria (Isometric, Isospectral) with nothing else assumed; both isospectrality (for all z with z^16 != 1) and non-isometry at q = 16, n = 5.
+  - source: >-
+      Theorem 1.2 (sharpness at q = 20, n = 5): the unit tuples (1, 1, 3, 3, 7) and
+      (1, 1, 3, 3, 9) in ((Z/20Z)^x)^5 are isospectral (equal Ikeda–Yamamoto rational
+      generating functions for all z in C with z^20 != 1) and non-isometric
+    lean: LauretLinowitzRegistry.thm_1_2_sharp_q20
+    module: RegistryChallenge
+    status: proved
+    note: Proved from the two published criteria (Isometric, Isospectral) with nothing else assumed; both isospectrality (for all z with z^20 != 1) and non-isometry at q = 20, n = 5.
