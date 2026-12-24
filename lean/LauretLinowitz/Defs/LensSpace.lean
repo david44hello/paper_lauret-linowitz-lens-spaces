@@ -50,7 +50,9 @@ def signZMod {q : ℕ} (b : Bool) : ZMod q :=
 
 /-- Classical isometry relation `s ~ t` on `Ω(n, q)`:
 `t_{σ(j)} = ε_j · c · s_j` for some permutation `σ ∈ S_n`, signs `ε_j ∈ {±1}`,
-and unit `c ∈ (ℤ / qℤ)ˣ`. -/
+and unit `c ∈ (ℤ / qℤ)ˣ`. By the classification of lens spaces
+(Lauret and Linowitz 2024, Proposition 2.3) this means that `L(q; s)` and `L(q; t)` are
+isometric. That theorem is not proved here. -/
 def Isometric {n q : ℕ} (s t : Omega n q) : Prop :=
   ∃ (σ : Equiv.Perm (Fin n)) (ε : Fin n → Bool) (c : (ZMod q)ˣ),
     ∀ j : Fin n, t (σ j) = signUnit (ε j) * c * s j
@@ -125,9 +127,9 @@ noncomputable def spectralTerm {n : ℕ} (q : ℕ) (h : ℕ) (s : Omega n q) (z 
 noncomputable def spectralGenFun {n : ℕ} (q : ℕ) (s : Omega n q) (z : ℂ) : ℂ :=
   ((1 - z ^ 2) / (q : ℂ)) * ∑ h ∈ Finset.range q, spectralTerm q h s z
 
-/-- Spectral equivalence of lens spaces `L(q; s)` and `L(q; t)`:
-identical Ikeda--Yamamoto rational spectral generating functions off the finite pole locus
-`{z : ℂ | z ^ q = 1}`. -/
+/-- Equality of the generating functions of `L(q; s)` and `L(q; t)` for all `z` with
+`z ^ q ≠ 1`. By a theorem of Ikeda and Yamamoto (1979, Theorem 3.2) this means that the
+Laplace spectra on functions are equal. That theorem is not proved here. -/
 def Isospectral {n q : ℕ} (s t : Omega n q) : Prop :=
   ∀ z : ℂ, z ^ q ≠ 1 → spectralGenFun q s z = spectralGenFun q t z
 

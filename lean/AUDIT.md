@@ -22,7 +22,7 @@ The permitted kernel axioms are `propext`, `Classical.choice` and `Quot.sound`. 
 | `LauretLinowitz.Paper.sec_3_2_q15_q30` | 17 | `Classical.choice`, `Quot.sound`, `propext` |
 | `LauretLinowitz.Paper.sec_3_3_q24` | 18 | `Classical.choice`, `Quot.sound`, `propext` |
 | `LauretLinowitz.Paper.sec_3_totient_le_8_enum` | 15 | `Classical.choice`, `Quot.sound`, `propext` |
-| `LauretLinowitz.Paper.thm_1_1_all_dim_given_dim3` | 6 | `Classical.choice`, `Quot.sound`, `propext` |
+| `LauretLinowitz.Paper.thm_1_1_all_dim` | 6 | `Classical.choice`, `Quot.sound`, `propext` |
 | `LauretLinowitz.Paper.thm_1_1_dim1` | 5 | `Classical.choice`, `Quot.sound`, `propext` |
 | `LauretLinowitz.Paper.thm_1_1_one_seventh` | 3 | `Classical.choice`, `Quot.sound`, `propext` |
 | `LauretLinowitz.Paper.thm_1_1_power_saving` | 2 | `Classical.choice`, `Quot.sound`, `propext` |

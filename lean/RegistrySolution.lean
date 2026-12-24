@@ -22,7 +22,7 @@ import LauretLinowitz
 /-!
 # Standalone Solution: Theorems 1.1 and 1.2 (Lauret--Linowitz Spectral Uniqueness for Lens Spaces)
 
-Provides unconditional proofs of all seven declarations in `RegistryChallenge.lean` by
+Provides unconditional proofs of all eight declarations in `RegistryChallenge.lean` by
 delegating to `LauretLinowitz.Paper`.
 -/
 
@@ -194,6 +194,10 @@ theorem thm_1_1_tendsto_one (n : ℕ) (hn : 3 ≤ n) :
 theorem thm_1_1_dim1 :
     ∀ x : ℝ, 1 ≤ x → cumulativeUniqueness 1 x = 1 :=
   LauretLinowitz.Paper.thm_1_1_dim1
+
+theorem thm_1_1_all_dim (n : ℕ) (hn : 1 ≤ n) :
+    Tendsto (cumulativeUniqueness n) atTop (nhds 1) :=
+  LauretLinowitz.Paper.thm_1_1_all_dim n hn
 
 theorem thm_1_2_classification (q : ℕ) (hq : 1 ≤ q) (hphi : Nat.totient q ≤ 8) :
     (∀ n : ℕ, 1 ≤ n → ∀ L : LensClass n q, IsSpectrallyUniqueClass L) ↔

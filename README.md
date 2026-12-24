@@ -14,14 +14,19 @@ Author: Dave Goel (ORCID: https://orcid.org/0009-0008-7568-1943)
 
 ## Lean 4 Verification
 
-Lean 4 source: https://github.com/david44hello/paper_lauret-linowitz-lens-spaces/tree/v2.00/lean (checked with `lake comparator` using `nanoda` 0.4.32; Palomar entry `PALOMAR-2026-12-06-000082` v1 at https://palomar-registry.org/entry?id=PALOMAR-2026-12-06-000082&version=1 registers 7 selected statements, covering Theorem 1.1 for n ≥ 3 and n = 1 and Theorem 1.2, on tag https://github.com/david44hello/paper_lauret-linowitz-lens-spaces/tree/v2.01/lean ). 31 of 32 checked statements are proved unconditionally (Theorem 1.1 for n ≥ 3 and n = 1, Theorem 1.2 including the q ∈ {15, 24, 30} classification and sharpness examples at q ∈ {16, 20}, Lemmas 2.1, 4.1–4.2, and 6.1–6.2, Equation 2.6, the Section 3 totient results, and Theorems 4.3–4.4, 5.1, and 6.3 and Remark 6.4, formulated via the generating-function and algebraic isometry criteria), and 1 (the combined all-dimensions statement of Theorem 1.1) is proved from an explicit external hypothesis for the known three-dimensional (n = 2) uniqueness theorem of Ikeda–Yamamoto and Yamamoto passed as theorem inputs (not formalized in Lean, and not custom Lean axioms).
+Lean 4 source: https://github.com/david44hello/paper_lauret-linowitz-lens-spaces/tree/main/lean (the main theorems are checked with lake comparator using nanoda 0.4.32). Theorem 1.1 for every n ≥ 1, with the three-dimensional case n = 2 of Ikeda and Yamamoto (1979) and Yamamoto (1980), Theorem 1.2, Lemmas 2.1, 4.1, 4.2, 6.1 and 6.2, Equation (2.6), the results of Section 3, and Theorems 4.3, 4.4, 5.1 and 6.3 are proved in Lean, with no step of this paper assumed. Two published criteria enter as definitions and are not formalized in Lean: isometry by (1.1) (Lauret and Linowitz 2024, Proposition 2.3), and isospectrality as equality of the generating functions (2.1) (Ikeda and Yamamoto 1979, Theorem 3.2). In Theorem 6.3 the constant may also depend on α and κ. Not formalized: that n = 5 is minimal in Theorem 1.2 (cited from Lauret and Linowitz 2024, Table 2), Remark 6.4 except for gcd(rt, q) = rt ≥ √q with q = r²t, Section 7, and the tables and figures.
+
+Theorem numbers as in version 4 of the paper.
+
+Palomar entry: https://palomar-registry.org/entry?id=PALOMAR-2026-12-06-000082&version=2
+
+Blog and proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_lauret-linowitz-lens-spaces/
 
 ## What is in this repository
 
 - `paper/` — frozen PDF of the paper (`Goel_the_lauret_linowitz_2024_spectral_uniqueness_conjecture_for_lens_spaces_is_true_v4.pdf`, v4, 26 pages).
 - `tex/` — public LaTeX source for the paper (v4).
 - `lean/` — Lean 4 formalization, Palomar registry challenge/solution pair, and verification scripts.
-- `comparator/` — full 32-target `lake comparator` challenge and configuration.
 - `SHA256SUMS` — SHA-256 checksums for the tracked repository files.
 
 ## How to verify
@@ -42,7 +47,7 @@ PASS Build, source scan and mapped declaration audit.
 ## Licensing
 
 - **Paper PDF and LaTeX source (`paper/`, `tex/`):** Copyright (C) Dave Goel 2026–present. All rights reserved.
-- **Lean 4 formalization, comparator, and repository code (`lean/`, `comparator/`):** Copyright (C) Dave Goel 2026–present. Licensed under the Apache License 2.0; see [LICENSE](LICENSE) and [NOTICE](NOTICE).
+- **Lean 4 formalization and repository code (`lean/`):** Copyright (C) Dave Goel 2026–present. Licensed under the Apache License 2.0; see [LICENSE](LICENSE) and [NOTICE](NOTICE).
 
 <!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs

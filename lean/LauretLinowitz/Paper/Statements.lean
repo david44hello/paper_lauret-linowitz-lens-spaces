@@ -29,15 +29,11 @@ import LauretLinowitz.Proofs.Assembly
 @[expose] public section
 
 /-!
-# Frozen Statements of All Claims in the Paper
+# Statements of the paper
 
-Canonical statement file. Every numbered theorem, lemma, remark,
-named proof step, and substantive in-text mathematical claim of the paper is
-stated cleanly against `LauretLinowitz.Defs`. All main theorems (Theorem 1.1
-for `n ≥ 3`, Theorem 1.2 for `φ(q) ≤ 8`, and all results in Sections 2--6) are
-stated unconditionally from Lean's three standard foundations alone; only the
-parenthetical `n = 2` combination in Theorem 1.1 (`thm_1_1_all_dim_given_dim3`)
-takes 3-dimensional spectral uniqueness as an explicit named `Prop` hypothesis.
+32 statements of the paper, against the definitions in `LauretLinowitz.Defs`: Theorem 1.1 for
+every `n ≥ 1`, Theorem 1.2, and the results of Sections 2 to 6. `Isometric` and `Isospectral` are
+definitions by two published criteria, which are not proved here. From there on nothing is assumed.
 -/
 
 namespace LauretLinowitz.Paper
@@ -72,19 +68,19 @@ theorem thm_1_1_dim1 :
     ∀ x : ℝ, 1 ≤ x → cumulativeUniqueness 1 x = 1 :=
   Proofs.thm_1_1_dim1_proved
 
-/-- Theorem 1.1 (parenthetical all-dimension conclusion `n ≥ 1`):
-combining `n = 1`, `n ≥ 3`, and 3-dimensional spectral uniqueness (`n = 2`)
-gives `lim_{x → ∞} U_n(x) = 1` for every `n ≥ 1`. -/
-theorem thm_1_1_all_dim_given_dim3
-    (h_dim3 : ∀ q : ℕ, 1 ≤ q → ∀ s t : Omega 2 q, Isospectral s t → Isometric s t)
-    (n : ℕ) (hn : 1 ≤ n) :
+/-- Theorem 1.1 (all-dimension conclusion `n ≥ 1`):
+combining `n = 1`, `n ≥ 3`, and 3-dimensional spectral uniqueness (`n = 2`,
+proved in `LauretLinowitz.Proofs.Dim3Yamamoto` following
+Ikeda--Yamamoto 1979 and Yamamoto 1980) gives `lim_{x → ∞} U_n(x) = 1` for
+every `n ≥ 1`. -/
+theorem thm_1_1_all_dim (n : ℕ) (hn : 1 ≤ n) :
     Tendsto (cumulativeUniqueness n) atTop (nhds 1) :=
-  Proofs.thm_1_1_all_dim_given_dim3_proved h_dim3 n hn
+  Proofs.thm_1_1_all_dim_proved n hn
 
-/-- Theorem 1.2 (sharp all-dimension rigidity classification for `φ(q) ≤ 8`):
-among all positive integers `q` with `φ(q) ≤ 8`, every lens space of order `q`
-is spectrally unique in every odd dimension `2n - 1` (`n ≥ 1`) if and only if
-`q ∈ {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 15, 18, 24, 30}`. -/
+/-- Theorem 1.2 (sharp all-dimension rigidity classification for `φ(q) ≤ 8`): let `q ≥ 1` be a
+natural number with Euler totient `Nat.totient q ≤ 8`. The following two are equivalent.
+(a) For every `n ≥ 1` every lens-space isometry class `L : LensClass n q` is spectrally unique.
+(b) `q ∈ {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 15, 18, 24, 30}`. -/
 theorem thm_1_2_classification (q : ℕ) (hq : 1 ≤ q) (hphi : Nat.totient q ≤ 8) :
     (∀ n : ℕ, 1 ≤ n → ∀ L : LensClass n q, IsSpectrallyUniqueClass L) ↔
       q ∈ rigidTotientLeEightSet :=

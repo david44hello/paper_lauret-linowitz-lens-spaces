@@ -13,6 +13,7 @@ public import LauretLinowitz.Proofs.InverseKill
 public import LauretLinowitz.Proofs.Reconstruction
 public import LauretLinowitz.Proofs.BadDensity
 public import LauretLinowitz.Proofs.MainDensity
+public import LauretLinowitz.Proofs.Dim3Yamamoto
 
 @[expose] public section
 
@@ -133,11 +134,9 @@ theorem thm_1_1_tendsto_one_proved (n : ℕ) (hn : 3 ≤ n) :
     (thm_5_1_reconstruction_proved n hn)
     (thm_6_3_bad_density_proved n hn)
 
-theorem thm_1_1_all_dim_given_dim3_proved
-    (h_dim3 : ∀ q : ℕ, 1 ≤ q → ∀ s t : Omega 2 q, Isospectral s t → Isometric s t)
-    (n : ℕ) (hn : 1 ≤ n) :
+theorem thm_1_1_all_dim_proved (n : ℕ) (hn : 1 ≤ n) :
     Tendsto (cumulativeUniqueness n) atTop (nhds 1) :=
-  thm_1_1_all_dim_given_dim3_of h_dim3 n hn
+  thm_1_1_all_dim_given_dim3_of dim3_spectral_uniqueness_proved n hn
     thm_5_1_reconstruction_proved
     thm_6_3_bad_density_proved
 

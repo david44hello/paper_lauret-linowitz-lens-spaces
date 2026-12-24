@@ -5,7 +5,7 @@ Dual-Scope Repository License
    The manuscript PDF, the LaTeX source and the figures in these places are
    provided for reading, review, and verification; all other rights are reserved.
 
-2. Lean 4 formalization and repository documentation (`lean/`, `comparator/` and root
+2. Lean 4 formalization and repository documentation (`lean/` and root
    documentation):
    Copyright (C) Dave Goel 2026–now.
    Licensed under the Apache License, Version 2.0 (the "License"); you may not

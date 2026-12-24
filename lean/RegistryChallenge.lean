@@ -19,13 +19,15 @@ public import Mathlib.Topology.Order.Basic
 @[expose] public section
 
 /-!
-# Standalone Challenge: Theorems 1.1 and 1.2 (Lauret--Linowitz Spectral Uniqueness for Lens Spaces)
+# Main Statements: Theorems 1.1 and 1.2 (Lauret--Linowitz Spectral Uniqueness for Lens Spaces)
 
-Standalone Mathlib-only challenge file defining the lens-space parameter space `Ω(n, q)`,
-classical isometry equivalence `Isometric`, orbit space `𝔏(n, q)`, Ikeda--Yamamoto rational
-spectral generating function `F_{L(q; s)}(z)`, spectral equivalence `Isospectral`, cumulative
-spectral-uniqueness density `U_n(x)`, and all seven unconditional main declarations of
-Theorems 1.1 and 1.2.
+Standalone statement file defining the lens-space parameter space `Ω(n, q)`, the algebraic
+isometry relation `Isometric`, the orbit space `𝔏(n, q)`, the Ikeda--Yamamoto rational
+spectral generating function `F_{L(q; s)}(z)`, the spectral equivalence `Isospectral`, the
+cumulative spectral-uniqueness density `U_n(x)`, and the eight main statements of Theorems 1.1
+(including all odd dimensions `2n - 1 ≥ 1`) and 1.2. Two published theorems enter as definitions
+and are not proved here: `Isometric` (Lauret and Linowitz 2024, Proposition 2.3) and
+`Isospectral` (Ikeda and Yamamoto 1979, Theorem 3.2); from there on nothing is assumed.
 -/
 
 namespace LauretLinowitzRegistry
@@ -41,7 +43,9 @@ def signUnit {q : ℕ} (b : Bool) : (ZMod q)ˣ :=
 
 /-- Classical isometry relation `s ~ t` on `Ω(n, q)`:
 `t_{σ(j)} = ε_j · c · s_j` for some permutation `σ ∈ S_n`, signs `ε_j ∈ {±1}`,
-and unit `c ∈ (ℤ / qℤ)ˣ`. -/
+and unit `c ∈ (ℤ / qℤ)ˣ`. By the classification of lens spaces
+(Lauret and Linowitz 2024, Proposition 2.3) this means that `L(q; s)` and `L(q; t)` are
+isometric. That theorem is not proved here. -/
 def Isometric {n q : ℕ} (s t : Omega n q) : Prop :=
   ∃ (σ : Equiv.Perm (Fin n)) (ε : Fin n → Bool) (c : (ZMod q)ˣ),
     ∀ j : Fin n, t (σ j) = signUnit (ε j) * c * s j
@@ -116,9 +120,9 @@ noncomputable def spectralTerm {n : ℕ} (q : ℕ) (h : ℕ) (s : Omega n q) (z 
 noncomputable def spectralGenFun {n : ℕ} (q : ℕ) (s : Omega n q) (z : ℂ) : ℂ :=
   ((1 - z ^ 2) / (q : ℂ)) * ∑ h ∈ Finset.range q, spectralTerm q h s z
 
-/-- Spectral equivalence of lens spaces `L(q; s)` and `L(q; t)`:
-identical Ikeda--Yamamoto rational spectral generating functions off the finite pole locus
-`{z : ℂ | z ^ q = 1}`. -/
+/-- Equality of the generating functions of `L(q; s)` and `L(q; t)` for all `z` with
+`z ^ q ≠ 1`. By a theorem of Ikeda and Yamamoto (1979, Theorem 3.2) this means that the
+Laplace spectra on functions are equal. That theorem is not proved here. -/
 def Isospectral {n q : ℕ} (s t : Omega n q) : Prop :=
   ∀ z : ℂ, z ^ q ≠ 1 → spectralGenFun q s z = spectralGenFun q t z
 
@@ -181,48 +185,66 @@ def sharpT20 : Omega 5 20 :=
 
 /-! ### Main Theorems (Theorems 1.1 and 1.2) -/
 
-/-- Theorem 1.1 (power-saving bound): for every `n ≥ 3` and every `δ > 0`,
-there exists `C > 0` such that `1 - U_n(x) ≤ C x^{-1/6 + δ}` for all `x ≥ 2`. -/
+/-- Theorem 1.1 (power-saving bound): for every natural number `n ≥ 3` (odd dimension `2n - 1 ≥ 5`)
+and every real number `δ > 0`, there exists a positive real constant `C > 0` such that for all
+real `x ≥ 2`, `1 - U_n(x) ≤ C * x ^ (-1/6 + δ)`, where `U_n(x) = cumulativeUniqueness n x` is the
+ratio of spectrally unique lens-space isometry classes to all lens-space isometry classes summed
+over positive integer orders `1 ≤ q ≤ ⌊x⌋₊`. -/
 theorem thm_1_1_power_saving (n : ℕ) (hn : 3 ≤ n) (δ : ℝ) (hδ : 0 < δ) :
     ∃ C : ℝ, 0 < C ∧ ∀ x : ℝ, 2 ≤ x →
       1 - cumulativeUniqueness n x ≤ C * x ^ (-(1 / 6 : ℝ) + δ) := by
   sorry
 
-/-- Theorem 1.1 (explicit `x^{-1/7}` bound): for every `n ≥ 3`, there exists `C > 0`
-such that `1 - U_n(x) ≤ C x^{-1/7}` for all `x ≥ 2`. -/
+/-- Theorem 1.1 (explicit `x^{-1/7}` bound): for every natural number `n ≥ 3`
+(odd dimension `2n - 1 ≥ 5`), there exists a positive real constant `C > 0` such that for all
+real `x ≥ 2`, `1 - U_n(x) ≤ C * x ^ (-1/7)`. -/
 theorem thm_1_1_one_seventh (n : ℕ) (hn : 3 ≤ n) :
     ∃ C : ℝ, 0 < C ∧ ∀ x : ℝ, 2 ≤ x →
       1 - cumulativeUniqueness n x ≤ C * x ^ (-(1 / 7 : ℝ)) := by
   sorry
 
-/-- Theorem 1.1 (Lauret--Linowitz Conjecture 8.6 for `n ≥ 3`):
-`lim_{x → ∞} U_n(x) = 1` for every integer `n ≥ 3`. -/
+/-- Theorem 1.1 (Lauret--Linowitz Conjecture 8.6 for `n ≥ 3`): for every natural number `n ≥ 3`
+(odd dimension `2n - 1 ≥ 5`), `cumulativeUniqueness n x` tends to `1` as real `x → +∞`. -/
 theorem thm_1_1_tendsto_one (n : ℕ) (hn : 3 ≤ n) :
     Tendsto (cumulativeUniqueness n) atTop (nhds 1) := by
   sorry
 
-/-- Theorem 1.1 (dimension 1 case `n = 1`): `U_1(x) = 1` for all `x ≥ 1`. -/
+/-- Theorem 1.1 (dimension 1 case `n = 1`): for every real `x ≥ 1`,
+`cumulativeUniqueness 1 x = 1`. -/
 theorem thm_1_1_dim1 :
     ∀ x : ℝ, 1 ≤ x → cumulativeUniqueness 1 x = 1 := by
   sorry
 
-/-- Theorem 1.2 (sharp all-dimension rigidity classification for `φ(q) ≤ 8`):
-among all positive integers `q` with `φ(q) ≤ 8`, every lens space of order `q`
-is spectrally unique in every odd dimension `2n - 1` (`n ≥ 1`) if and only if
-`q ∈ {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 15, 18, 24, 30}`. -/
+/-- Theorem 1.1 (all-dimension conclusion `n ≥ 1`): for every natural number `n ≥ 1`
+(every odd dimension `2n - 1 ≥ 1`, including `n = 1`, `n = 2`, and `n ≥ 3`),
+`cumulativeUniqueness n x` tends to `1` as real `x → +∞`. -/
+theorem thm_1_1_all_dim (n : ℕ) (hn : 1 ≤ n) :
+    Tendsto (cumulativeUniqueness n) atTop (nhds 1) := by
+  sorry
+
+/-- Theorem 1.2 (sharp all-dimension rigidity classification for `φ(q) ≤ 8`): let `q ≥ 1` be a
+natural number with Euler totient `Nat.totient q ≤ 8`. The following two are equivalent.
+(a) For every `n ≥ 1` every lens-space isometry class `L : LensClass n q` is spectrally unique
+(`IsSpectrallyUniqueClass L`: any tuple `t ∈ Ω(n, q)` isospectral to a representative `s` of `L`
+is isometric to `s`).
+(b) `q ∈ rigidTotientLeEightSet = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 15, 18, 24, 30}`. -/
 theorem thm_1_2_classification (q : ℕ) (hq : 1 ≤ q) (hphi : Nat.totient q ≤ 8) :
     (∀ n : ℕ, 1 ≤ n → ∀ L : LensClass n q, IsSpectrallyUniqueClass L) ↔
       q ∈ rigidTotientLeEightSet := by
   sorry
 
-/-- Theorem 1.2 (sharpness at `q = 16`, `n = 5`):
-`L(16; 1, 1, 3, 3, 5)` and `L(16; 1, 1, 3, 3, 7)` are isospectral and non-isometric. -/
+/-- Theorem 1.2 (sharpness at `q = 16`, `n = 5`, dimension `9`): the explicit unit tuples
+`sharpS16 = (1, 1, 3, 3, 5)` and `sharpT16 = (1, 1, 3, 3, 7)` in `Omega 5 16` are isospectral
+(equal Ikeda--Yamamoto rational generating functions at every `z : ℂ` with `z ^ 16 ≠ 1`) and
+non-isometric (`¬ Isometric sharpS16 sharpT16`). -/
 theorem thm_1_2_sharp_q16 :
     Isospectral sharpS16 sharpT16 ∧ ¬ Isometric sharpS16 sharpT16 := by
   sorry
 
-/-- Theorem 1.2 (sharpness at `q = 20`, `n = 5`):
-`L(20; 1, 1, 3, 3, 7)` and `L(20; 1, 1, 3, 3, 9)` are isospectral and non-isometric. -/
+/-- Theorem 1.2 (sharpness at `q = 20`, `n = 5`, dimension `9`): the explicit unit tuples
+`sharpS20 = (1, 1, 3, 3, 7)` and `sharpT20 = (1, 1, 3, 3, 9)` in `Omega 5 20` are isospectral
+(equal Ikeda--Yamamoto rational generating functions at every `z : ℂ` with `z ^ 20 ≠ 1`) and
+non-isometric (`¬ Isometric sharpS20 sharpT20`). -/
 theorem thm_1_2_sharp_q20 :
     Isospectral sharpS20 sharpT20 ∧ ¬ Isometric sharpS20 sharpT20 := by
   sorry
